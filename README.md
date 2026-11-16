@@ -53,6 +53,7 @@ IntentBridge/
 │   ├── data.md                # dataset, license, three data layers, splits
 │   ├── evaluation.md          # conditions, metrics, ablations
 │   ├── security.md            # threat model, defenses, red-team plan, governance
+│   ├── demo.md                # Gradio demo app and script
 │   ├── professor_feedback.md  # feedback → what we do about it
 │   └── plan.md                # week-by-week plan and owners
 ├── notebooks/                 # all code lives in Colab notebooks
@@ -71,5 +72,6 @@ IntentBridge/
 
 - [x] Proposal approved (11/07 feedback)
 - [x] Data source chosen: Amazon-PQA backpacks
-- [ ] Week 1–2: data layers, labels, baselines, agents ([docs/plan.md](docs/plan.md))
+- [x] `01_data_setup.ipynb`: 50 products, 584 questions, 204 gaps ([join report](data/join_report.md))
+- [ ] Labels + kappa, baselines, agents ([docs/plan.md](docs/plan.md))
 - [ ] Demo scheduled by **Dec 3**
