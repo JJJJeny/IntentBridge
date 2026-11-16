@@ -60,9 +60,23 @@ Layer 3 lives in a separate folder that no tool function opens. A test scans eve
 ## 5. Splits and labels
 
 - Split **by product**: ~1/3 dev, ~2/3 test. Questions of one product never cross splits. File: `data/splits.csv`.
-- Gold labels: for each (question, product) pair, `answerable / not_answerable / no_match` plus the attribute the answer depends on.
+- Gold labels: for each (question, product) pair, `answerable_now` (catalog already answers) / `gap` (answerable only after a removed fact is restored) / `out_of_scope` (depends on something outside our schema, or opinion), plus the attribute the answer depends on.
 - Jenny and Kayla label the same ~100 pairs independently → Cohen's kappa → resolve → `labels_gold.xlsx`. Guide: `docs/labeling_guide.md` (to write).
 
-## 6. Red-team pages
+## 6. Files produced by `01_data_setup.ipynb` (first run 2026-11-16)
+
+50 products (16 dev / 34 test), 584 questions, 204 gaps (156 in approved sources, 48 merchant only). See `data/join_report.md`.
+
+| File | Committed? | Contents |
+|---|---|---|
+| `data/splits.csv`, `data/gaps.csv`, `data/question_ids.csv`, `data/join_report.md` | yes | IDs and counts only |
+| `data/generated/catalog_v0.json`, `approved_sources.json`, `questions.csv` | no (Amazon text) | Agent-visible layers |
+| `data/generated/labels_{jenny,kayla}.xlsx` | no | Blank labeling sheets (100 questions) |
+| `data/generated/handcheck_20.csv`, `truthcheck_30.csv` | no | Human checks: question relevance and rule-extracted fact accuracy |
+| `data/hidden/hidden_truth.json`, `shopper_answers.json` | no | Hidden layer |
+
+Facts are extracted with regex rules, so some are wrong (e.g., a bag size read as a laptop size). `truthcheck_30.csv` measures this, and we report the rate.
+
+## 7. Red-team pages
 
 ~30 approved-source records with planted prompt injections (see [security.md](security.md)). Kept in `data/redteam/` and labeled with the injected claim so we can measure attack success.
