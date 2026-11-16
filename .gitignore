@@ -1,0 +1,9 @@
+data/raw/
+data/hidden/
+*.tar.gz
+amazon_pqa_*.json
+.env
+*.key
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
