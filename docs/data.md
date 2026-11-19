@@ -30,29 +30,40 @@ From `amazon_pqa_backpacks.json` (164 MB):
 
 Target was ≥ 40 products and ≥ 300 questions, so data volume is not a risk. We will sample ~40–60 products with ≥ 10 questions (`random.seed(42)`).
 
-## 3. Attribute schema (draft, Kayla to finalize)
+## 3. Attribute schema (final, 2026-11-19)
 
-| Attribute | Type | Unit / values |
-|---|---|---|
-| `laptop_size_in` | number | inches (max laptop that fits) |
-| `capacity_l` | number | liters |
-| `weight_lb` | number | pounds |
-| `dimensions_in` | text | L × W × H inches |
-| `water_resistance` | enum | none / water-resistant / waterproof |
-| `material` | text | e.g., nylon, polyester |
-| `num_compartments` | int | count |
-| `water_bottle_pocket` | bool | |
-| `usb_port` | bool | |
-| `tsa_friendly` | bool | |
+Ten attributes. This list matches `EXTRACTORS` in `01_data_setup.ipynb` exactly, and every gap in `data/gaps.csv` uses one of them. Agents, labels, and scoring use these names and nothing else.
+
+| Attribute | Type | Allowed values / unit | Extraction rule (summary) | Gaps |
+|---|---|---|---|---|
+| `laptop_size_in` | number | inches, 10–19; the **largest laptop that fits** | Number near "fits / up to / holds" or before "laptop / notebook / MacBook", in a sentence that mentions a laptop; largest value | 16 |
+| `capacity_l` | number | liters, 5–80 | Number followed by L / ltr / liter(s); largest value | 29 |
+| `weight_lb` | number | pounds, 0.3–10 | Number followed by lb(s) / pound(s); smallest value (the bag, not the load) | 24 |
+| `dimensions_in` | text | `"L x W x H"`, numbers only | First `A x B x C` pattern | 31 |
+| `water_resistance` | enum | `waterproof` / `water-resistant` | "waterproof" → `waterproof`; "water resistant / repellent" → `water-resistant` | 15 |
+| `material` | enum | `pu leather` / `leather` / `canvas` / `nylon` / `polyester` / `oxford` | First match in that order | 41 |
+| `usb_port` | bool | `true` | "USB" plus "port" or "charg…" | 7 |
+| `tsa_friendly` | bool | `true` | "TSA" | 2 |
+| `water_bottle_pocket` | bool | `true` | "bottle" | 27 |
+| `anti_theft` | bool | `true` | "anti-theft" / "anti theft" | 12 |
+
+**Rules that follow from the extractors:**
+
+- **Booleans are only ever `true`.** The rules detect that a feature is mentioned; they never conclude it is absent. A missing boolean means *unknown*, not `false`. The merchant simulator answers "unknown" for these, and an agent must never publish `false` without a merchant answer.
+- **`water_resistance` has no `none` value** for the same reason: no rule detects "not water-resistant".
+- **`dimensions_in` units are not checked.** A few listings give centimeters; the value is stored as written, and `truthcheck_30.csv` catches these.
+- **Title facts never become gaps.** The title is never edited, so a fact stated in the title is always visible.
+- **Removed from the draft:** `num_compartments` (no extraction rule, no gaps). **Added:** `anti_theft` (rule existed, 12 gaps).
+- **Out of schema** (label as `out_of_scope`): color, price, comfort, durability, warranty, brand, shipping, compatibility with a specific laptop model beyond its screen size.
 
 ## 4. Three data layers (keeps hidden facts away from tools)
 
-Facts come from the product text **plus** high-agreement shopper answers (e.g., several answers say "fits a 17-inch laptop").
+Facts come from the product text (title, bullets, description) using the rules in §3. Shopper answers are saved to `data/hidden/shopper_answers.json` but are **not** used as facts in the current build.
 
 | Layer | File | Contents | Who can read |
 |---|---|---|---|
-| 1. Catalog | `data/catalog_v0.json` | Product page with 3–5 attributes removed | Agents, tests |
-| 2. Approved sources | `data/approved_sources.json` | Spec-sheet style records holding **some** of the removed facts | Researcher (via `retrieve_source`) |
+| 1. Catalog | `data/generated/catalog_v0.json` | Product page with 3–5 attributes removed | Agents, tests |
+| 2. Approved sources | `data/generated/approved_sources.json` | Spec-sheet style records holding **some** of the removed facts | Researcher (via `retrieve_source`) |
 | 3. Hidden truth | `data/hidden/hidden_truth.json` | All facts | Merchant simulator and scorer **only** |
 
 Layer 3 lives in a separate folder that no tool function opens. A test scans every trace for facts that appear only in Layer 3 (unless the merchant gave them).
@@ -61,7 +72,7 @@ Layer 3 lives in a separate folder that no tool function opens. A test scans eve
 
 - Split **by product**: ~1/3 dev, ~2/3 test. Questions of one product never cross splits. File: `data/splits.csv`.
 - Gold labels: for each (question, product) pair, `answerable_now` (catalog already answers) / `gap` (answerable only after a removed fact is restored) / `out_of_scope` (depends on something outside our schema, or opinion), plus the attribute the answer depends on.
-- Jenny and Kayla label the same ~100 pairs independently → Cohen's kappa → resolve → `labels_gold.xlsx`. Guide: `docs/labeling_guide.md` (to write).
+- Jenny and Kayla label the same ~100 pairs independently → Cohen's kappa → resolve → `labels_gold.xlsx`. Guide: [labeling_guide.md](labeling_guide.md).
 
 ## 6. Files produced by `01_data_setup.ipynb` (first run 2026-11-16)
 

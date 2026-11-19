@@ -50,7 +50,8 @@ IntentBridge/
 ├── README.md
 ├── docs/
 │   ├── architecture.md        # agents, tools, permissions, state, HITL
-│   ├── data.md                # dataset, license, three data layers, splits
+│   ├── data.md                # dataset, license, attribute schema, three data layers, splits
+│   ├── labeling_guide.md      # how to label questions for gold labels + kappa
 │   ├── evaluation.md          # conditions, metrics, ablations
 │   ├── security.md            # threat model, defenses, red-team plan, governance
 │   ├── demo.md                # Gradio demo app and script
