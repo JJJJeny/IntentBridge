@@ -86,3 +86,18 @@ Every step logs: agent, action, rationale, evidence IDs, tokens, latency, cost, 
 - All code in Colab notebooks (see `notebooks/README.md`).
 - Agents are plain Python functions around `gpt-5-nano` calls with JSON outputs; the Supervisor routes by calling the next agent. A framework (e.g., Google ADK) is optional.
 - The single-agent loop from the proposal is kept as condition **C3** for comparison.
+
+## 9. Decisions made in `02_agents.ipynb`
+
+Where this document leaves room, the notebook decides as follows (also listed at the top of the notebook):
+
+| Topic | Decision |
+|---|---|
+| Step | One Supervisor action (research, ask merchant, or redraft) plus the draft and Verifier check that follow it. Max 6 per gap. |
+| Verifier retries | The gap stops as `needs_human` after the 3rd failed check (first try + 2 retries). |
+| No-progress stop | The same Supervisor assignment, escalation, or draft twice in one gap (free-text fields ignored) stops the gap as `needs_human`. |
+| Answerability | Every attribute a question needs has a value on the page: a published structured value, or a value the `01` extraction rules find in the page text. Two values for laptop size, capacity, weight, or water resistance count as conflicting (not answerable). |
+| Gaps on test products | Agents never see test questions, so a product's missing attributes are ranked by the questions they block on that product (dev only) and by how often dev shoppers ask about them. |
+| Merchant simulator approval | Approves a value that matches any value the original listing stated for that attribute (`all_values`). |
+| Escalation | Conflicting sources, conflicting page values, evidence from a flagged source, and any `false` boolean go to the merchant. |
+| Run outputs | `results/runs/<RUN_ID>/` (state, audit log, model-call cache). Gitignored because it holds Amazon text. |
