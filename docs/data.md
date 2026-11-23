@@ -71,8 +71,7 @@ Layer 3 lives in a separate folder that no tool function opens. A test scans eve
 ## 5. Splits and labels
 
 - Split **by product**: ~1/3 dev, ~2/3 test. Questions of one product never cross splits. File: `data/splits.csv`.
-- Gold labels: for each (question, product) pair, `answerable_now` (catalog already answers) / `gap` (answerable only after a removed fact is restored) / `out_of_scope` (depends on something outside our schema, or opinion), plus the attribute the answer depends on.
-- Jenny and Kayla label the same ~100 pairs independently → Cohen's kappa → resolve → `labels_gold.xlsx`. Guide: [labeling_guide.md](labeling_guide.md).
+- No hand-labeled gold set: the hidden truth comes from `01`, and the scorer's LLM reads each question into attributes and a condition. Jenny and Kayla each check the same 30 random test parses on their own (agreement + Cohen's kappa), in `04_evaluation` §6. Guide: [parse_check_guide.md](parse_check_guide.md).
 
 ## 6. Files produced by `01_data_setup.ipynb` (first run 2026-11-16)
 
@@ -82,7 +81,6 @@ Layer 3 lives in a separate folder that no tool function opens. A test scans eve
 |---|---|---|
 | `data/splits.csv`, `data/gaps.csv`, `data/question_ids.csv`, `data/join_report.md` | yes | IDs and counts only |
 | `data/generated/catalog_v0.json`, `approved_sources.json`, `questions.csv` | no (Amazon text) | Agent-visible layers |
-| `data/generated/labels_{jenny,kayla}.xlsx` | no | Blank labeling sheets (100 questions) |
 | `data/generated/handcheck_20.csv`, `truthcheck_30.csv` | no | Human checks: question relevance and rule-extracted fact accuracy |
 | `data/hidden/hidden_truth.json`, `shopper_answers.json` | no | Hidden layer |
 
