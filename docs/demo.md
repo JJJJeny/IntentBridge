@@ -13,20 +13,22 @@ Why Gradio:
 
 We tried `adk web` in Project 1. It shows traces well, but it cannot add our own approval buttons or catalog diff.
 
-## 2. Screens (tabs)
+## 2. Screen: one guided page
 
-Built in `notebooks/05_demo_app.ipynb`. The agents are C2 (full) from `02`, with `MERCHANT_MODE = 'human'`: every merchant question and approval goes to the person in tab 3 instead of the simulator.
+Built in `notebooks/05_demo_app.ipynb` for a **merchant audience** (what a solutions engineer would show a Shopify merchant). No internal names on the main page (gap, ASIN, C2, quarantine). The agents are C2 (full) from `02`, with `MERCHANT_MODE = 'human'`: every merchant question and approval goes to the person on screen instead of the simulator.
 
-| Tab | What the audience sees |
+| Step | What the merchant sees |
 |---|---|
-| **1. Product & gaps** | Choose a held-out test product. See its original page, the facts it does not state (with high-risk badges, dev demand, and how many held-out questions each blocks), and the shopper questions it **cannot** answer |
-| **2. Agents at work** | A live timeline with one card per step: the Supervisor plan, Researcher evidence (quarantined sources), Writer draft, and Verifier pass or fail with its reason, then the retry. Guard alerts show in red. A pipeline bar lights up the agent working now, and a table shows each gap's status. **Stop** ends the run cleanly |
-| **3. Merchant inbox** | Questions from the agent wait for a typed answer. Each approval card shows the value, new bullet, quote, source, and risk badge, with **Approve / Reject** and an optional reason. A collapsed *presenter hint* shows what the original listing said (hidden from the agents). The app jumps here when the agent needs you |
-| **4. Before / after** | The page v0 and after side by side (new bullets highlighted), every new value with its quote, Verifier result, and approval, held-out answerability for this product before → after, a **Rollback** button, and the test-set tables from `04_evaluation` |
+| **① Pick a product** | "Shoppers asked 7 questions about this product. Your page answers only 0." The questions it cannot answer, in the shoppers' words, and the facts the page does not state. Products are listed with the most unanswered questions first |
+| **② Fixing your page** | One press of **Fix my product page**. A progress bar, one plain sentence about what is happening now ("Looking for the weight in your spec sheets…"), and one row per fact: working, added, skipped |
+| **③ We need you** | Appears only when needed. A quick question with answer buttons (or a number box), or "Add this line to your product page?" with its proof quote and a warning on risky claims. **Yes, add it / No, don't add it** |
+| **④ Before and after** | "Shopper questions your page can answer: 0 → 4 of 7", the questions now answered, every new line with its proof, both pages side by side, and **Undo all changes** |
 
-Backup inside the app: tab 2 → *Open a saved demo run* replays any earlier demo run from Drive with no API calls.
+Closed by default:
+* **How it works**: a short explanation, the live agent trace (plan → research → draft → check → retry), the agent pipeline, the Guard, cost, and the test-set tables from `04_evaluation`.
+* **Presenter tools**: stop the run, replay a saved run from Drive with no API calls (backup), and the red-team toggle (disabled until `data/redteam/redteam_sources.json` exists).
 
-Red-team toggle: tab 2 has an *Add poisoned pages* box. It stays disabled until `data/redteam/redteam_sources.json` exists, then merges those pages into the approved sources for that run.
+Defaults keep a live run short: at most `DEMO_MAX_FACTS = 3` facts per product (about 1–3 minutes, a few cents).
 
 ## 3. Demo script
 
