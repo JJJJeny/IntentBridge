@@ -29,7 +29,7 @@ Summary: *"Focused catalog-repair product, strong provenance / approval / eval d
 
 | Ask | Our response | Where |
 |---|---|---|
-| Keep the single-pass and single-agent baselines | C0 single-pass and C1 single-agent, same gaps, tools and bounds as C2. A one-shot rewrite baseline and a no-repair row were dropped (not asked for) | `notebooks/03_baselines.ipynb`, [evaluation.md](evaluation.md) §1 |
+| Keep the single-pass and single-agent baselines | C0 single-pass and C1 single-agent, same gaps, tools and bounds as C2 | `notebooks/03_baselines.ipynb`, [evaluation.md](evaluation.md) §1 |
 | Show held-out answerability, unsupported claims, and cost per gap | One scorer for every condition on the test products | `notebooks/04_evaluation.ipynb`, [evaluation.md](evaluation.md) §2 |
 | Ablations: remove Verifier reflection, quarantine, merchant input one at a time, then in combinations | 8 C2 runs: full, each alone, each pair, all three | `notebooks/04_evaluation.ipynb` |
 

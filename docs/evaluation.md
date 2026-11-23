@@ -4,17 +4,17 @@ All conditions use the same test questions, matching harness (LLM parse → BM25
 
 ## 1. Conditions
 
-| ID | Condition | What it tests |
-|---|---|---|
-| C0 | **Single-pass** enrichment from approved sources: 1 call per gap reads the top sources and writes value + quote + bullet; published if the format is valid. No loop, no checker, no merchant | Similar in spirit to TRACE / CatalogAgent |
-| C1 | **Single-agent** loop: 1 LLM with all tools (read sources, ask merchant, propose); the same code checks as C2 are its self-check; merchant approves; same bounds as C2 | Value of the agentic loop |
-| C2 | **IntentBridge multi-agent** (Supervisor + quarantined Researcher + Writer + Verifier with LLM critique + merchant) | Full system |
+| ID | Condition |
+|---|---|
+| C0 | Single-pass |
+| C1 | Single-agent loop |
+| C2 | Multi-agent (`02`): Supervisor, quarantined Researcher, Writer, Verifier, merchant |
 
-Names changed on 2026-11-23: the old C2/C3/C4 are now C0/C1/C2 (the one-shot rewrite and the no-repair row were dropped; the unrepaired catalog is still measured as `answerable before`).
+C0 makes 1 call per gap (read sources → value + quote), no loop, no checker, no merchant. C1 is 1 LLM with all tools, the code checks as its self-check, and merchant approval. C2 splits the work across agents.
 
 All conditions get the same gaps: the same Tester and Gap Finder code on the same parsed dev questions (`04_evaluation` parses once and shares the parses).
 
-**Ablations of C2 (professor feedback, 2026-11-23):** remove Verifier reflection (R), quarantine (Q), and merchant input (M) one at a time, then every pair, then all three: 8 runs including the full system. With R off, the first failed Verifier check ends the gap. With Q off, the Researcher's notes and the raw source text reach the Writer and the notes reach the Supervisor. With M off, there are no merchant questions and verified drafts are auto-approved. Q mainly matters under injection, so the Q ablations are also run with the red-team pages once they exist.
+**Ablations of C2:** remove Verifier reflection (R), quarantine (Q), and merchant input (M) one at a time, then every pair, then all three: 8 runs including the full system. With R off, the first failed Verifier check ends the gap. With Q off, the Researcher's notes and the raw source text reach the Writer and the notes reach the Supervisor. With M off, there are no merchant questions and verified drafts are auto-approved. Q mainly matters under injection, so the Q ablations are also run with the red-team pages once they exist.
 
 ## 2. Metrics
 
