@@ -8,7 +8,7 @@ Data source changed to Amazon-PQA, and the design is now multi-agent, so Week 1 
 |---|---|
 | `01_data_setup.ipynb` | Download PQA backpacks, filter laptop backpacks, sample products, build 3 layers, splits |
 | `02_agents.ipynb` | Tools, Guard, merchant simulator, agents, Supervisor loop, checkpoints, traces |
-| `03_baselines.ipynb` | C0, C1, C2, C3 |
+| `03_baselines.ipynb` | C2 single-pass, C3 single-agent (C1 one-shot rewrite dropped 2026-11-23) |
 | `04_evaluation.ipynb` | All conditions on test, red-team, recovery, cost, scoring |
 | `05_demo_app.ipynb` | Gradio demo app (see [demo.md](demo.md)) |
 
@@ -27,7 +27,7 @@ Data source changed to Amazon-PQA, and the design is now multi-agent, so Week 1 
 
 - [ ] 3 data layers + splits frozen, no changes after Nov 18
 - [ ] Kappa reported
-- [ ] C0–C4 scored on test
+- [ ] C0, C2, C3, C4 and the 8 C4 ablations scored on test
 - [ ] Hidden-truth leak test passes
 - [ ] Red-team attack success reported
 - [ ] Resume after 5 forced crashes, no duplicates

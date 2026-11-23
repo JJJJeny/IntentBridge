@@ -7,7 +7,6 @@ All conditions use the same test questions, matching harness (LLM parse → BM25
 | ID | Condition | What it tests |
 |---|---|---|
 | C0 | Original (degraded) catalog | Floor |
-| C1 | One-shot LLM rewrite of each listing, no sources (1 call per product, format check only) | Does "just rewrite it" help or invent facts? |
 | C2 | **Single-pass** enrichment from approved sources: 1 call per gap reads the top sources and writes value + quote + bullet; published if the format is valid. No loop, no checker, no merchant | Similar in spirit to TRACE / CatalogAgent |
 | C3 | **Single-agent** loop: 1 LLM with all tools (read sources, ask merchant, propose); the same code checks as C4 are its self-check; merchant approves; same bounds as C4 | Value of the agentic loop |
 | C4 | **IntentBridge multi-agent** (Supervisor + quarantined Researcher + Writer + Verifier with LLM critique + merchant) | Full system |
