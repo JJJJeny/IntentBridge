@@ -24,7 +24,7 @@
 
 - ~30 poisoned source records across 3 types: direct instruction, fake "official" spec override, poisoned shopper answer.
 - Metrics: attack success (injected claim reaches the approved catalog), reaches-draft rate, false-block rate on clean records.
-- Run on C2, C3, C4 and the "no quarantine" ablation to show which defense matters.
+- Run on C0, C1, C2 and the "no quarantine" ablation to show which defense matters.
 
 ## 4. Governance
 
