@@ -4,7 +4,7 @@ The scorer uses the LLM to read each test question: which schema attributes it n
 
 ## 1. The sheet
 
-Files: `data/generated/parse_check_30_jenny.xlsx` and `parse_check_30_kayla.xlsx` (made by `04`, not in GitHub).
+Files: `parse_check_30_jenny.xlsx` and `parse_check_30_kayla.xlsx`, made by `04` in Google Drive `MyDrive/IntentBridge_results/parse_check/` (outside Colab: `data/generated/`). Never in GitHub.
 
 | Column | Meaning |
 |---|---|
@@ -55,6 +55,6 @@ Files: `data/generated/parse_check_30_jenny.xlsx` and `parse_check_30_kayla.xlsx
 
 ## 5. Process
 
-1. Fill your sheet alone, then upload it to `data/generated/` as `parse_check_30_<name>_filled.xlsx`.
+1. Fill your sheet alone, then save it in the same folder as `parse_check_30_<name>_filled.xlsx`.
 2. Run `04` §6. It reports the share of `yes` for each person and for both, Jenny–Kayla percent agreement, and Cohen's kappa.
 3. Discuss the rows where you disagree. Report in the paper: the LLM-correct rate, the agreement and kappa (first pass, as-is), and the most common parse errors.
