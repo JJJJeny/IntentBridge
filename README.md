@@ -51,7 +51,7 @@ IntentBridge/
 ├── docs/
 │   ├── architecture.md        # agents, tools, permissions, state, HITL
 │   ├── data.md                # dataset, license, attribute schema, three data layers, splits
-│   ├── labeling_guide.md      # how to label questions for gold labels + kappa
+│   ├── parse_check_guide.md   # 30-question human check of the LLM question parses
 │   ├── evaluation.md          # conditions, metrics, ablations
 │   ├── security.md            # threat model, defenses, red-team plan, governance
 │   ├── demo.md                # Gradio demo app and script
@@ -74,5 +74,5 @@ IntentBridge/
 - [x] Proposal approved (11/07 feedback)
 - [x] Data source chosen: Amazon-PQA backpacks
 - [x] `01_data_setup.ipynb`: 50 products, 584 questions, 204 gaps ([join report](data/join_report.md))
-- [ ] Labels + kappa, baselines, agents ([docs/plan.md](docs/plan.md))
+- [ ] Parse spot-check, baselines, agents ([docs/plan.md](docs/plan.md))
 - [ ] Demo scheduled by **Dec 3**
