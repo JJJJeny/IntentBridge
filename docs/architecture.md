@@ -101,3 +101,6 @@ Where this document leaves room, the notebook decides as follows (also listed at
 | Merchant simulator approval | Approves a value that matches any value the original listing stated for that attribute (`all_values`). |
 | Escalation | Conflicting sources, conflicting page values, evidence from a flagged source, and any `false` boolean go to the merchant. |
 | Run outputs | `results/runs/<RUN_ID>/` (state, audit log, model-call cache). Gitignored because it holds Amazon text. |
+| No-quarantine ablation | The Researcher's notes and the full raw source text reach the Writer; the notes reach the Supervisor. |
+| Parallel gaps | `PARALLEL_GAPS` gaps run at once (default 4). Threads share one lock and release it only while waiting for the model, so state changes stay one at a time. |
+| Several runs in one runtime | `start_run(run_id, condition, ablation, asins, parses)` opens or resumes a run; `03_baselines` and `04_evaluation` use it. |
