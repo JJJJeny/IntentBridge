@@ -13,7 +13,7 @@ Why Gradio:
 
 We tried `adk web` in Project 1. It shows traces well, but it cannot add our own approval buttons or catalog diff.
 
-## 2. Screen: one guided page
+## 2. Screens: merchant flow + engineer debug tab
 
 Built in `notebooks/05_demo_app.ipynb` for a **merchant audience** (what a solutions engineer would show a Shopify merchant). No internal names on the main page (gap, ASIN, C2, quarantine). The agents are C2 (full) from `02`, with `MERCHANT_MODE = 'human'`: every merchant question and approval goes to the person on screen instead of the simulator.
 
@@ -24,9 +24,14 @@ Built in `notebooks/05_demo_app.ipynb` for a **merchant audience** (what a solut
 | **③ We need you** | Appears only when needed. A quick question with answer buttons (or a number box), or "Add this line to your product page?" with its proof quote and a warning on risky claims. **Yes, add it / No, don't add it** |
 | **④ Before and after** | "Shopper questions your page can answer: 0 → 4 of 7", the questions now answered, every new line with its proof, both pages side by side, and **Undo all changes** |
 
-Closed by default:
-* **How it works**: a short explanation, the live agent trace (plan → research → draft → check → retry), the agent pipeline, the Guard, cost, and the test-set tables from `04_evaluation`.
-* **Presenter tools**: stop the run, replay a saved run from Drive with no API calls (backup), and the red-team toggle (disabled until `data/redteam/redteam_sources.json` exists).
+Above step ① a **store overview** shows how many shopper questions the whole store cannot answer and the three products that miss the most, so the merchant starts where it matters. A closed **How it works** box explains the system in plain words.
+
+A second tab, **🔧 Engineer / debug**, shows the same run from the inside, live:
+* run header: run id, ASIN, condition, catalog version, model calls, tokens, spend, USD per gap and per fixed gap, steps, merchant questions and approvals, Guard decisions, flagged sources, errors;
+* the agent pipeline, the per-gap status table, and the gap analysis (held-out questions blocked vs dev demand, high-risk badges);
+* the step-by-step trace (plan → research → draft → check → retry), filterable to one gap, plus the raw audit log;
+* the catalog before/after, the test-set tables from `04_evaluation`;
+* presenter tools: stop the run, replay a saved run from Drive with no API calls (backup), and the red-team toggle (disabled until `data/redteam/redteam_sources.json` exists).
 
 Defaults keep a live run short: at most `DEMO_MAX_FACTS = 3` facts per product (about 1–3 minutes, a few cents).
 
