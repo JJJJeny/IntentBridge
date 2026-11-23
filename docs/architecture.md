@@ -85,7 +85,7 @@ Every step logs: agent, action, rationale, evidence IDs, tokens, latency, cost, 
 
 - All code in Colab notebooks (see `notebooks/README.md`).
 - Agents are plain Python functions around `gpt-5-nano` calls with JSON outputs; the Supervisor routes by calling the next agent. A framework (e.g., Google ADK) is optional.
-- The single-agent loop from the proposal is kept as condition **C3** for comparison.
+- The single-agent loop from the proposal is kept as condition **C1** for comparison.
 
 ## 9. Decisions made in `02_agents.ipynb`
 
