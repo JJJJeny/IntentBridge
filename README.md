@@ -25,17 +25,6 @@ Test → Diagnose → Plan → Research → Draft → Verify (reflect, retry) �
 
 Full design: [docs/architecture.md](docs/architecture.md)
 
-## Course topics covered (Week 7 onward)
-
-| Topic | Where in IntentBridge |
-|---|---|
-| Planning, Reflection, Verification | Supervisor plan per gap; Verifier checks every claim against its quote and sends failures back with feedback |
-| Multi-Agent Systems | Supervisor + 5 specialist agents with separate tools; compared against a single-agent loop |
-| Human in the loop | Merchant answers questions and approves or rejects every update; risk-based escalation |
-| Agent Security, Safety, Governance | Quarantined reader, tool allowlists, injection red-team, hidden-truth isolation, audit log, versioned rollback |
-
-Details: [docs/professor_feedback.md](docs/professor_feedback.md)
-
 ## Data
 
 Amazon Product Question Answering (**Amazon-PQA**), published by Amazon on the AWS Open Data Registry ([link](https://registry.opendata.aws/amazon-pqa/)). Questions, answers, and product info (title, bullets, description) are in one file, so no cross-dataset join and **no web scraping**.
