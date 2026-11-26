@@ -62,17 +62,3 @@ IntentBridge/
 ├── data/                      # our derived files (raw Amazon data is gitignored)
 └── results/                   # run outputs, traces, scores
 ```
-
-## Setup (planned)
-
-- Google Colab, Python 3, `pandas`, `rank_bm25`, `openai`
-- Model: instructor-managed `gpt-5-nano` via Portkey (`base_url=https://api.portkey.ai/v1`)
-- Colab Secrets: `OPENAI_API_KEY` (never commit keys)
-
-## Status
-
-- [x] Proposal approved (11/07 feedback)
-- [x] Data source chosen: Amazon-PQA backpacks
-- [x] `01_data_setup.ipynb`: 50 products, 584 questions, 204 gaps ([join report](data/join_report.md))
-- [ ] Parse spot-check, baselines, agents ([docs/plan.md](docs/plan.md))
-- [ ] Demo scheduled by **Dec 3**
