@@ -2,7 +2,7 @@
 
 **An evidence-grounded, multi-agent workflow that finds the shopper questions a product catalog cannot answer, fixes the gaps with verified evidence or merchant answers, and retests on held-out questions.**
 
-INF 385T Project 2 · Category: Product · Kayla Tran (kt26422), Jenny Yang (yy23669)
+INF 385T Project 2 · Category: Product · Kayla Tran, Jenny Yang
 
 ---
 
