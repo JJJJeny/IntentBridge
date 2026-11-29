@@ -46,7 +46,7 @@ flowchart TD
 4. Verifier checks it. If it fails, the reason goes back to the Supervisor, which **revises the plan** (reflection) and retries.
 5. Stop when: the update verifies, evidence is insufficient after asking the merchant, or a bound is hit.
 
-**Bounds:** max 6 steps per gap, max 2 Verifier retries per gap, global step cap and dollar budget per run, and a no-progress detector (same tool + same args twice → stop and mark "needs human").
+**Bounds:** max 6 steps per gap, max 2 Verifier retries per gap, global step cap (default 6 × the gaps in the run, so only the per-gap bound and the budget bind) and dollar budget per run, and a no-progress detector (same tool + same args twice → stop and mark "needs human").
 
 ## 4. Human in the loop
 
