@@ -26,11 +26,9 @@ The **🛍 Merchant** tab looks like a page in a store admin, with little text:
 | **IntentBridge needs you** | Appears only when needed, as a message from the assistant: a quick question (answer buttons or a number box), or "Add this to your product page?" with its proof quote and a warning on risky claims. **Yes, add it / No, don't add it** |
 | **After** | "Your page now answers 4 of 7 shopper questions" (before: 0 of 7), the page before and after side by side with new details marked **NEW**, where each new detail came from (one click), and **Undo all changes** |
 
-The **🔧 Engineer / debug** tab shows the same run from the inside, live, in four sub-tabs:
+The **🔧 Engineer / debug** tab shows the same run from the inside, live. At the top is the red-team switch: tick **Add poisoned pages (red team)**, then press Fix on the Merchant tab, and the run also gets the poisoned pages from `data/redteam/redteam_sources.json` (built by `06_redteam.ipynb`). Below it are two sub-tabs:
 * **Step by step** (opens first): the agent pipeline, the per-gap status, and the trace (plan → research → draft → check → retry), filterable to one gap;
 * **Run details**: run id, ASIN, model calls, tokens, spend, USD per gap and per fixed gap, merchant questions and approvals, Guard decisions, flagged sources, errors; the gap analysis (held-out questions blocked vs dev demand); the catalog before/after; the raw audit log;
-* **Scores (04)**: the test-set tables from `04_evaluation`;
-* **Presenter tools**: stop the run, replay a saved run from Drive with no API calls (backup), the red-team switch (adds the poisoned pages from `data/redteam/redteam_sources.json`, built by `06_redteam.ipynb`), and a short "How it works".
 
 Defaults keep a live run short: at most `DEMO_MAX_FACTS = 3` facts per product (about 1–3 minutes, a few cents).
 
