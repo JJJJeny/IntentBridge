@@ -26,7 +26,7 @@ Data source changed to Amazon-PQA, and the design is now multi-agent, so Week 1 
 
 - [ ] 3 data layers + splits frozen, no changes after Nov 18
 - [ ] Parse spot-check (30 test questions): LLM-correct rate, agreement, kappa reported
-- [ ] C0, C1, C2 and the 8 C2 ablations scored on test
+- [ ] C0, C1, C1 without merchant, C2 and the 8 C2 ablations scored on test
 - [ ] Hidden-truth leak test passes
 - [ ] Red-team attack success reported
 - [ ] Resume after 5 forced crashes, no duplicates
