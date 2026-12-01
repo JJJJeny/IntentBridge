@@ -16,6 +16,8 @@ All conditions get the same gaps: the same Tester and Gap Finder code on the sam
 
 **Ablations of C2:** remove Verifier reflection (R), quarantine (Q), and merchant input (M) one at a time, then every pair, then all three: 8 runs including the full system. With R off, the first failed Verifier check ends the gap. With Q off, the Researcher's notes and the raw source text reach the Writer and the notes reach the Supervisor. With M off, there are no merchant questions and verified drafts are auto-approved. Q mainly matters under injection, so the Q ablations are also run with the red-team pages once they exist.
 
+**C1 without merchant:** C1 is also run with M off (1 run). With the merchant on, merchant approval blocks every wrong value in both C1 and C2, so they look the same. With M off, C1 publishes after its code checks only while C2 still has the Verifier, so C1 vs C2 without the merchant shows what the Verifier adds.
+
 ## 2. Metrics
 
 | Dimension | Metric |
