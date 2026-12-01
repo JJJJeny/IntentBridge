@@ -17,21 +17,20 @@ We tried `adk web` in Project 1. It shows traces well, but it cannot add our own
 
 Built in `notebooks/05_demo_app.ipynb` for a **merchant audience** (what a solutions engineer would show a Shopify merchant). No internal names on the main page (gap, ASIN, C2, quarantine). The agents are C2 (full) from `02`, with `MERCHANT_MODE = 'human'`: every merchant question and approval goes to the person on screen instead of the simulator.
 
+The **🛍 Merchant** tab looks like a page in a store admin, with little text:
+
 | Step | What the merchant sees |
 |---|---|
-| **① Pick a product** | "Shoppers asked 7 questions about this product. Your page answers only 0." The questions it cannot answer, in the shoppers' words, and the facts the page does not state. Products are listed with the most unanswered questions first |
-| **② Fixing your page** | One press of **Fix my product page**. A progress bar, one plain sentence about what is happening now ("Looking for the weight in your spec sheets…"), and one row per fact: working, added, skipped |
-| **③ We need you** | Appears only when needed. A quick question with answer buttons (or a number box), or "Add this line to your product page?" with its proof quote and a warning on risky claims. **Yes, add it / No, don't add it** |
-| **④ Before and after** | "Shopper questions your page can answer: 0 → 4 of 7", the questions now answered, every new line with its proof, both pages side by side, and **Undo all changes** |
+| **Before** | Pick a product (the list starts with the products that miss the most). The product page as it is today, and one yellow line: "Shoppers asked 7 questions. This page answers 0. Missing: …". The questions themselves are one click away |
+| **Fix my product page** | One button. An animated panel ("Analyzing your product page…") with four plain steps and one chip per missing detail: working, added, or skipped |
+| **IntentBridge needs you** | Appears only when needed, as a message from the assistant: a quick question (answer buttons or a number box), or "Add this to your product page?" with its proof quote and a warning on risky claims. **Yes, add it / No, don't add it** |
+| **After** | "Your page now answers 4 of 7 shopper questions" (before: 0 of 7), the page before and after side by side with new details marked **NEW**, where each new detail came from (one click), and **Undo all changes** |
 
-Above step ① a **store overview** shows how many shopper questions the whole store cannot answer and the three products that miss the most, so the merchant starts where it matters. A closed **How it works** box explains the system in plain words.
-
-A second tab, **🔧 Engineer / debug**, shows the same run from the inside, live:
-* run header: run id, ASIN, condition, catalog version, model calls, tokens, spend, USD per gap and per fixed gap, steps, merchant questions and approvals, Guard decisions, flagged sources, errors;
-* the agent pipeline, the per-gap status table, and the gap analysis (held-out questions blocked vs dev demand, high-risk badges);
-* the step-by-step trace (plan → research → draft → check → retry), filterable to one gap, plus the raw audit log;
-* the catalog before/after, the test-set tables from `04_evaluation`;
-* presenter tools: stop the run, replay a saved run from Drive with no API calls (backup), and the red-team toggle (adds the poisoned pages from `data/redteam/redteam_sources.json`, built by `06_redteam.ipynb`).
+The **🔧 Engineer / debug** tab shows the same run from the inside, live, in four sub-tabs:
+* **Step by step** (opens first): the agent pipeline, the per-gap status, and the trace (plan → research → draft → check → retry), filterable to one gap;
+* **Run details**: run id, ASIN, model calls, tokens, spend, USD per gap and per fixed gap, merchant questions and approvals, Guard decisions, flagged sources, errors; the gap analysis (held-out questions blocked vs dev demand); the catalog before/after; the raw audit log;
+* **Scores (04)**: the test-set tables from `04_evaluation`;
+* **Presenter tools**: stop the run, replay a saved run from Drive with no API calls (backup), the red-team switch (adds the poisoned pages from `data/redteam/redteam_sources.json`, built by `06_redteam.ipynb`), and a short "How it works".
 
 Defaults keep a live run short: at most `DEMO_MAX_FACTS = 3` facts per product (about 1–3 minutes, a few cents).
 
