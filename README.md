@@ -35,6 +35,7 @@ The first full test run showed C2 (multi-agent) scoring about the same as C1 (si
 |---|---|
 | `02_agents` — Supervisor | Removed the skip list (`exclude_source_ids`) from the Supervisor's output schema, its instructions, the decision check, the audit log, and the Researcher call. The Supervisor now picks only the search query. |
 | `02_agents` — Supervisor view | The Supervisor sees how many approved sources the product has (`approved_sources`), not their IDs. Old cached decisions that still carry a skip list have it removed before use. |
+| `02_agents` — gap loop | A repeated research query no longer ends the gap. `_gap_loop` catches the Guard's `NoProgress` on the research assignment, records `repeated_query` in the gap's history, and sets `force_merchant`, so the gap escalates to the merchant instead (or stops as `gave_up` if the merchant was already asked). Repeated `escalate` and `draft_update` calls still end the gap as before. |
 | `02_agents` — config | `SOURCES_PER_STEP` stays **3** (each research call returns up to 3 of the product's sources, best match for the query first). It is shared by all conditions, so keeping it means C0 and C1 are unchanged and keep their results. A new query is how C2 gets other sources. |
 | `02_agents` — merchant | `ask_merchant` checks a number or L x W x H answer with the Verifier's own format rule (`normalize_value`). If it would fail (e.g. one number for dimensions), the merchant is asked **once more** with the format (`merchant_format_hint`), instead of drafting a value the Verifier must reject. The simulator always answers in the right format, so this never fires in 04/06; it matters for a human merchant (05). |
 | `04_evaluation`, `06_redteam` | New `RUN_VERSION = 'v3'`, added to the **C2** run IDs and the table file names (e.g. `test_v3_C2_full`, `test_v3_conditions.csv`), so C2 reruns start fresh. C0 and C1 keep their earlier IDs, so they resume from the finished runs (no new API calls). `RUN_VERSION = ''` gives the old IDs, to rescore the old runs. |
@@ -52,7 +53,7 @@ In the first test run (34 products):
 - Both C1 and C2 fixed 97 gaps, but C2 needed the merchant for 76 of them and C1 for 45. The merchant simulator answers almost everything, so it covered for the failed research, and C2's final score looked like C1's.
 - Fixes from approved sources: C1 52, C2 21, C2 without the merchant 33.
 
-Removing the skip list fixes this at the source. Nothing is lost: retrieval is ranked by the query, so a new query is how the Supervisor gets different sources, and the no-progress check already stops a gap that repeats the same research call.
+Removing the skip list fixes this at the source. Nothing is lost: retrieval is ranked by the query, so a new query is how the Supervisor gets different sources, and the no-progress check still catches a gap that repeats the same research call (point 3 covers what it does with it now).
 
 **2. Why 3 sources per lookup stays.** Without the skip list, a product with more than 3 sheets could have its answer sheet at rank 4 or lower for one query (the Supervisor then needs a different query). 5 per lookup would remove that, but `SOURCES_PER_STEP` is shared by every condition, so changing it would mean rerunning C0 and C1 as well and would mix two changes in one comparison. We keep 3 so the C2 change is isolated; 5 is a possible follow-up. From the data:
 - 47 of the 50 products have sheets; 17 of them have more than 3 (9 have 4, 7 have 5, and dev product `B06XXLB86Z` has 7). The most on a test product is 5. With the red-team pages added, the most is 9 (7 on test).
@@ -60,13 +61,24 @@ Removing the skip list fixes this at the source. Nothing is lost: retrieval is r
 
 So with 3 per lookup the cost of this choice is small (1 query in 62). Each sheet is short (one listing bullet or sentence).
 
+**3. A repeated query must not end the gap.** Removing the skip list changed the Guard's repeat key by accident, so this fix comes with it.
+
+The Guard stops a gap that makes no progress, and its key for a research step used to be `{agent, query, exclude_source_ids}`. Dropping the skip list makes it `{agent, query}`, so two research steps with the same query now count as no progress. Before, the model's differing skip lists kept the key different and the gap carried on — the bug was masking the check.
+
+That matters because `NoProgress` is caught in `process_gap`, which ends the gap as `needs_human`. So on its own, the fix above would turn a repeated query into a dead gap, when the right move is the one the Supervisor's own rules already call for: the sources are used up, so ask the merchant. `_gap_loop` now does that, using the same `force_merchant` path that conflicting and suspicious evidence already use.
+
+It also removes an unfairness in the C1 comparison. C1 calls `retrieve_source` directly, and that tool is not in `NO_PROGRESS_TOOLS`, so C1 can re-read sources as often as it likes. C2 routes research through `assign`, which is checked. Catching the stop makes C2 behave more like C1 here, so the comparison gets fairer, not looser.
+
+`no_progress_stops` still counts every repeat, so the security metric is unchanged; only the gap's outcome changes.
+
 ### Checked before pushing
 
 Offline, with a scripted stand-in for the model (no API calls), on the real `01` data files:
 - every model output matches the strict JSON schemas, and no Supervisor decision or audit event mentions a skip list;
 - every research call returned `min(5, sources the product has)` sources, and none returned zero (110 calls in the full run; checked with 5, before the change back to 3);
 - the built-in static and safety checks and `post_run_checks()` pass for full C2, C2 without the merchant, and C2 with the red-team pages;
-- C1's `exclude` path still works.
+- C1's `exclude` path still works;
+- the patched gap loop was replayed with stubbed tools: a repeated research query escalates to the merchant and the gap publishes in 3 steps, and with the merchant already asked it stops as `gave_up` inside the step bound instead of looping.
 
 These check the code paths, not the scores; the scores come from the reruns below.
 

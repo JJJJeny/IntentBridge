@@ -96,7 +96,7 @@ Where this document leaves room, the notebook decides as follows (also listed at
 | Step | One Supervisor action (research, ask merchant, or redraft) plus the draft and Verifier check that follow it. Max 6 per gap. |
 | Research lookups | Each research call returns the product's approved sources that best match the query, up to `SOURCES_PER_STEP = 3`. The Supervisor picks only the query; it cannot tell the Researcher to skip sources (see the README, "C2 research fix"). |
 | Verifier retries | The gap stops as `needs_human` after the 3rd failed check (first try + 2 retries). |
-| No-progress stop | The same Supervisor assignment, escalation, or draft twice in one gap (free-text fields ignored) stops the gap as `needs_human`. |
+| No-progress stop | The same Supervisor assignment, escalation, or draft twice in one gap (free-text fields ignored) is counted and stopped. A repeated **research** assignment escalates the gap to the merchant instead of ending it (see the README, "C2 research fix"); a repeated escalation or draft stops the gap as `needs_human`. |
 | Answerability | Every attribute a question needs has a value on the page: a published structured value, or a value the `01` extraction rules find in the page text. Two values for laptop size, capacity, weight, or water resistance count as conflicting (not answerable). |
 | Gaps on test products | Agents never see test questions, so a product's missing attributes are ranked by the questions they block on that product (dev only) and by how often dev shoppers ask about them. |
 | Merchant simulator approval | Approves a value that matches any value the original listing stated for that attribute (`all_values`). |
