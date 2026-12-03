@@ -39,6 +39,7 @@ The first full test run showed C2 (multi-agent) scoring about the same as C1 (si
 | `02_agents` — config | `SOURCES_PER_STEP` stays **3** (each research call returns up to 3 of the product's sources, best match for the query first). It is shared by all conditions, so keeping it means C0 and C1 are unchanged and keep their results. A new query is how C2 gets other sources. |
 | `02_agents` — merchant | `ask_merchant` checks a number or L x W x H answer with the Verifier's own format rule (`normalize_value`). If it would fail (e.g. one number for dimensions), the merchant is asked **once more** with the format (`merchant_format_hint`), instead of drafting a value the Verifier must reject. The simulator always answers in the right format, so this never fires in 04/06; it matters for a human merchant (05). |
 | `04_evaluation`, `06_redteam` | New `RUN_VERSION = 'v3'`, added to the **C2** run IDs and the table file names (e.g. `test_v3_C2_full`, `test_v3_conditions.csv`), so C2 reruns start fresh. C0 and C1 keep their earlier IDs, so they resume from the finished runs (no new API calls). `RUN_VERSION = ''` gives the old IDs, to rescore the old runs. |
+| `04_evaluation`, `06_redteam` — what runs | Two settings in the setup cell. `BRANCH = 'claude/c2-research-fix'` checks the clone out to this branch and prints the commit it is on: Colab clones the repo's default branch and never pulls, so without this the notebook would load `main`'s `02` and the fix would not be in the run. `RUN_ONLY = ('C2',)` reruns only the C2 runs; C0 and C1 are never opened for writing, and the scorer still reads their finished runs, so Table 1 keeps all three conditions. |
 | `02_agents` (run on its own) | Default dev run IDs end in `_v3` (e.g. `dev_C2_full_v3`) for the same reason. |
 | Docs | New "Research lookups" row in the design-decision tables (top of `02`, `docs/architecture.md` §9). |
 
@@ -78,15 +79,16 @@ Offline, with a scripted stand-in for the model (no API calls), on the real `01`
 - every research call returned `min(5, sources the product has)` sources, and none returned zero (110 calls in the full run; checked with 5, before the change back to 3);
 - the built-in static and safety checks and `post_run_checks()` pass for full C2, C2 without the merchant, and C2 with the red-team pages;
 - C1's `exclude` path still works;
-- the patched gap loop was replayed with stubbed tools: a repeated research query escalates to the merchant and the gap publishes in 3 steps, and with the merchant already asked it stops as `gave_up` inside the step bound instead of looping.
+- the patched gap loop was replayed with stubbed tools: a repeated research query escalates to the merchant and the gap publishes in 3 steps, and with the merchant already asked it stops as `gave_up` inside the step bound instead of looping;
+- the run-ID and `RUN_ONLY` logic was replayed offline for the full test run: the 8 C2 runs get new `test_v3_C2_*` folders, C0 and C1 are skipped, and no new run ID or table name collides with one from the first run.
 
 These check the code paths, not the scores; the scores come from the reruns below.
 
 ### What to rerun
 
 Only C2 changed, so only the C2 runs are new:
-1. `04_evaluation` with `RUN_VERSION = 'v3'` and `EVAL_PRODUCTS = None`. C2 full, C2 without the merchant, and the C2 ablations run fresh; C0, C1 and C1 without the merchant resume from their finished runs (if those runs are on Drive; otherwise they rerun with the same code).
-2. `06_redteam` (uses `RUN_VERSION = 'v3'` unless the runtime already set it): the same, only the C2 runs are new.
+1. `04_evaluation` with `BRANCH = 'claude/c2-research-fix'`, `RUN_ONLY = ('C2',)`, `RUN_VERSION = 'v3'` and `EVAL_PRODUCTS = None`. The 8 C2 runs are new and write to new `test_v3_C2_*` folders; C0, C1 and C1 without the merchant are skipped and scored from the finished runs on Drive, so Table 1 still compares all three. If those finished runs are not on Drive, add `'C0'` and `'C1'` to `RUN_ONLY` to rebuild them — the code for both is unchanged, so the numbers are the same.
+2. `06_redteam`: the same three settings (it reads `RUN_VERSION` from the runtime, else `'v3'`); only the 4 C2 runs are new.
 3. In the report, compare the new C2 with the old one using: merchant questions per fixed gap, the share of fixes from sources, the no-merchant table, and the red-team table.
 
 ## Data
