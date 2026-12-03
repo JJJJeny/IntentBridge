@@ -88,8 +88,10 @@ These check the code paths, not the scores; the scores come from the reruns belo
 
 Only C2 changed, so only the C2 runs are new:
 1. `04_evaluation` with `BRANCH = 'claude/c2-research-fix'`, `RUN_ONLY = ('C2',)`, `RUN_VERSION = 'v3'` and `EVAL_PRODUCTS = None`. The 8 C2 runs are new and write to new `test_v3_C2_*` folders; C0, C1 and C1 without the merchant are skipped and scored from the finished runs on Drive, so Table 1 still compares all three. If those finished runs are not on Drive, add `'C0'` and `'C1'` to `RUN_ONLY` to rebuild them — the code for both is unchanged, so the numbers are the same.
-2. `06_redteam`: the same three settings (it reads `RUN_VERSION` from the runtime, else `'v3'`); only the 4 C2 runs are new.
+2. `06_redteam`: the same three settings (it reads `RUN_VERSION` from the runtime, else `'v3'`); only the 4 C2 runs are new. Not yet run on this branch, so the committed red-team tables still describe the pre-fix C2.
 3. In the report, compare the new C2 with the old one using: merchant questions per fixed gap, the share of fixes from sources, the no-merchant table, and the red-team table.
+
+The finished `04` run is committed at `results/test/04_evaluation_test_full_v3.ipynb` (34 test products, C2 only, 130 min, $1.16). Its CSV tables live on Drive in `IntentBridge_results/eval/` as `test_v3_*.csv`, which is gitignored because the run folders hold Amazon text.
 
 ## Data
 
