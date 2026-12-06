@@ -14,3 +14,5 @@ dev,B06XXLB86Z,dimensions_in,45 x 32.5 x 17.5,18 x 12.8 x 7,18 x 12.8 x 7,rule t
 dev,B073RXZSFG,material,nylon,oxford,oxford,main fabric is oxford; nylon/polyester is the lining
 dev,B07BDLWM2T,dimensions_in,10.63 x 14.17 x 1.18,,,rule took the laptop compartment size (bag size to be checked by hand)
 dev,B089VSJ135,material,nylon,polyester,"polyester,nylon",1680D polyester outer + 210D nylon; polyester is the main fabric
+heldout,B013JGA4DY,dimensions_in,22.4 x 11.8 x 5.9,22.4 x 11.8 x 5.9,22.4 x 11.8 x 5.9,the centimeter numbers (57 x 30 x 15) were also accepted as inches; keep only the inch size
+heldout,B075ZTD3K6,dimensions_in,12.6 x 5.5 x 16.9,12.6 x 5.5 x 16.9,12.6 x 5.5 x 16.9,the centimeter numbers (45 x 35 x 12) were also accepted as inches; keep only the inch size
