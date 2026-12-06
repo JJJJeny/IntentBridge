@@ -1,0 +1,16 @@
+split,asin,attribute,rule_value,fixed_value,fixed_all_values,reason
+heldout,B07558MG5Z,material,leather,nylon,nylon,main fabric is nylon; leather is only decoration
+heldout,B076D3PDJV,material,polyester,oxford,oxford,main fabric is oxford; polyester is the lining
+heldout,B078RYT7WX,material,leather,polyester,polyester,main fabric is polyester; leather is only the buckles
+heldout,B078RYT7WX,dimensions_in,29 x 44 x 14,11 x 17.3 x 5.5,11 x 17.3 x 5.5,rule took the centimeter numbers as inches
+heldout,B07R3H75R7,dimensions_in,16.10 x 10.60 x 0.78,12.20 x 7.50 x 17.72,12.20 x 7.50 x 17.72,rule took the laptop pocket size; the bag is 12.20 x 7.50 x 17.72 in
+test,B00XKUQQ0K,material,nylon,polyester,polyester,main fabric is polyester; nylon is the lining
+test,B01E7691C0,material,nylon,polyester,polyester,main fabric is 600D polyester; nylon is the lining
+test,B0716HT7P4,material,polyester,oxford,oxford,main fabric is oxford; polyester is the lining
+test,B076XMS3LP,material,leather,nylon,nylon,main fabric is nylon; leather is only decoration
+test,B07F9NH5L8,dimensions_in,30 x 15 x 46,,,rule took centimeter numbers as inches (inch values to be checked by hand)
+dev,B01MS5MH3S,dimensions_in,8.27 x 8.86 x 0.79,,,rule took the tablet compartment size (bag size to be checked by hand)
+dev,B06XXLB86Z,dimensions_in,45 x 32.5 x 17.5,18 x 12.8 x 7,18 x 12.8 x 7,rule took the centimeter numbers as inches
+dev,B073RXZSFG,material,nylon,oxford,oxford,main fabric is oxford; nylon/polyester is the lining
+dev,B07BDLWM2T,dimensions_in,10.63 x 14.17 x 1.18,,,rule took the laptop compartment size (bag size to be checked by hand)
+dev,B089VSJ135,material,nylon,polyester,"polyester,nylon",1680D polyester outer + 210D nylon; polyester is the main fabric
