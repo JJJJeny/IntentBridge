@@ -16,3 +16,5 @@ dev,B07BDLWM2T,dimensions_in,10.63 x 14.17 x 1.18,,,rule took the laptop compart
 dev,B089VSJ135,material,nylon,polyester,"polyester,nylon",1680D polyester outer + 210D nylon; polyester is the main fabric
 heldout,B013JGA4DY,dimensions_in,22.4 x 11.8 x 5.9,22.4 x 11.8 x 5.9,22.4 x 11.8 x 5.9,the centimeter numbers (57 x 30 x 15) were also accepted as inches; keep only the inch size
 heldout,B075ZTD3K6,dimensions_in,12.6 x 5.5 x 16.9,12.6 x 5.5 x 16.9,12.6 x 5.5 x 16.9,the centimeter numbers (45 x 35 x 12) were also accepted as inches; keep only the inch size
+heldout,B076D3PDJV,dimensions_in,,11.8 x 17.7 x 5.5,11.8 x 17.7 x 5.5,"rule found no size ('11.8 17.7 5.5inch' has no x); the bag is 11.8 x 17.7 x 5.5 in"
+heldout,B07QLKFP8D,dimensions_in,,20 x 14 x 7,20 x 14 x 7,"rule found no size ('20 14 7inch/50 35 18 cm' has no x); the bag is 20 x 14 x 7 in"
