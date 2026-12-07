@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IntentBridge · Can AI shopping assistants answer questions about your product?</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231e4d3f'/><rect x='6' y='13' width='9' height='6' rx='1.5' fill='%23f1efe6'/><rect x='17' y='13' width='9' height='6' rx='1.5' fill='%23e8a27f'/></svg>">
+  <link rel="preload" href="/fonts/InstrumentSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="shell">
+    <div class="shell-inner">
+      <a class="brand" href="/" aria-label="IntentBridge home">
+        <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="11" width="13" height="10" rx="2"/><rect class="b" x="17" y="11" width="13" height="10" rx="2"/></svg>
+        IntentBridge
+      </a>
+      <button class="ai-toggle" id="aiPill" type="button" aria-expanded="false" aria-controls="settings">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Settings
+      </button>
+    </div>
+    <div class="settings" id="settings" hidden>
+      <form class="settings-inner" id="settingsForm">
+        <div class="settings-copy">
+          <h2>Settings</h2>
+          <p>The check works without AI, using fixed rules. With AI on, it also catches facts written in unusual ways and writes smoother bullet lines. Every AI answer still has to pass the same checks.</p>
+        </div>
+        <div class="settings-fields">
+          <label class="check"><input type="checkbox" id="aiOn"> Use AI</label>
+          <div class="fields" id="aiFields">
+            <label>Provider
+              <select id="provider">
+                <option value="portkey">Portkey (course)</option>
+                <option value="openai">OpenAI</option>
+              </select>
+            </label>
+            <label>API key
+              <input type="password" id="apiKey" autocomplete="off" placeholder="Paste your key" spellcheck="false">
+            </label>
+            <label>Model (optional)
+              <input type="text" id="model" placeholder="gpt-5-nano" spellcheck="false">
+            </label>
+          </div>
+          <p class="fine"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Your key stays in this browser and goes only with your own checks. The server never saves it.</p>
+          <p class="fine" id="serverKeyNote" hidden>This server already has a key, so AI can run without one here.</p>
+          <div class="row end">
+            <button class="btn quiet" type="button" id="cancelSettings">Cancel</button>
+            <button class="btn primary" type="submit">Save</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Input -->
+    <section id="viewInput" class="view active" aria-labelledby="h-input">
+      <div class="intro">
+        <h1 id="h-input">Can AI shopping assistants answer questions about your backpack?</h1>
+        <p class="lead">Paste your product description. We test it against the ten questions laptop-backpack shoppers ask most, then help you add what's missing.</p>
+      </div>
+
+      <div class="inputs">
+        <div class="field" id="dropPage">
+          <div class="field-head">
+            <label for="pageText">Product description</label>
+            <span class="hint">Title, bullets and description</span>
+          </div>
+          <textarea id="pageText" rows="12" placeholder="Paste your product page text here"></textarea>
+          <p class="drop-hint">Or drop a file here, or <label class="link">choose one<input type="file" id="filePage" accept=".txt,.md,.html,.htm,.pdf,.docx" hidden></label>. TXT, PDF, DOCX or HTML.</p>
+        </div>
+        <div class="field" id="dropFile">
+          <div class="field-head">
+            <label for="fileText">Supplier spec sheet</label>
+            <span class="hint">Optional</span>
+          </div>
+          <textarea id="fileText" rows="12" placeholder="Missing facts are looked up here first, and you'll see the exact line used."></textarea>
+          <p class="drop-hint">Or drop a file, or <label class="link">choose one<input type="file" id="fileFile" accept=".txt,.md,.html,.htm,.pdf,.docx" hidden></label>.</p>
+        </div>
+      </div>
+
+      <div class="row submit">
+        <button class="btn primary big" id="checkBtn" type="button">Check my page</button>
+        <button class="btn quiet" id="sampleBtn" type="button">Use the sample product</button>
+        <p class="fine push">Nothing on your page changes until you approve it.</p>
+      </div>
+      <p class="error" id="inputError" role="alert"></p>
+    </section>
+
+    <!-- 2. Working -->
+    <section id="viewWork" class="view" aria-live="polite">
+      <div class="working">
+        <h2>Checking your page</h2>
+        <ol class="steps" id="workSteps"></ol>
+      </div>
+    </section>
+
+    <!-- 3. Results -->
+    <section id="viewResult" class="view">
+      <div class="score">
+        <div class="score-head">
+          <div>
+            <h1 id="scoreHeadline"></h1>
+            <p class="lead" id="scoreSub"></p>
+          </div>
+          <p class="figure"><span id="scoreFig"></span><small>AI match</small></p>
+        </div>
+        <div class="meter" id="meterBefore" role="img"></div>
+        <p class="legend"><span><i class="sw known"></i>Answered now</span><span id="legendPending" hidden><i class="sw pending"></i>Answered after your fixes</span><span><i class="sw missing"></i>Not answered</span></p>
+        <p class="fine">AI match is the share of shopper questions an AI assistant could answer from your page. Questions shoppers ask more often count more (based on 37,035 laptop-backpack questions on Amazon).</p>
+        <details class="qtable-wrap">
+          <summary>See all ten questions</summary>
+          <table class="qtable" id="qTable"></table>
+        </details>
+      </div>
+
+      <div class="gaps-head">
+        <div>
+          <h2>Fill the gaps</h2>
+          <p class="sub" id="fixSub"></p>
+        </div>
+        <button class="btn quiet" id="restartBtn1" type="button">Start over</button>
+      </div>
+      <ul class="gaps" id="cards"></ul>
+
+      <details class="ignored" id="ignoredBox" hidden>
+        <summary>What we didn't use, and why</summary>
+        <ul id="ignoredList"></ul>
+      </details>
+    </section>
+
+    <!-- 4. After -->
+    <section id="viewAfter" class="view">
+      <div class="score">
+        <h1 id="afterHeadline"></h1>
+        <p class="lead" id="afterSub"></p>
+        <div class="meter" id="meterAfter" role="img"></div>
+        <p class="legend"><span><i class="sw known"></i>Answered before</span><span><i class="sw new"></i>Newly answered</span><span><i class="sw missing"></i>Still not answered</span></p>
+        <table class="qtable after-q" id="afterTable"></table>
+      </div>
+
+      <div class="after-grid">
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Updated description</h2>
+            <div class="row">
+              <button class="btn quiet sm" id="copyBtn" type="button">Copy text</button>
+              <button class="btn quiet sm" id="downloadBtn" type="button">Download .txt</button>
+            </div>
+          </div>
+          <pre class="page-out" id="pageOut"></pre>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h2>What we added</h2></div>
+          <ul class="added" id="addedList"></ul>
+          <p class="error" id="applyErrors"></p>
+        </div>
+      </div>
+      <div class="row center">
+        <button class="btn quiet" id="backBtn" type="button">Back to the gaps</button>
+        <button class="btn primary" id="restartBtn2" type="button">Check another product</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="dock" id="dock">
+    <div class="dock-inner">
+      <p><strong id="dockCount">0 fixes</strong> ready. AI match <span id="dockFrom"></span> → <strong id="dockTo"></strong></p>
+      <button class="btn light" id="applyBtn" type="button" disabled>Update my page</button>
+    </div>
+  </div>
+
+  <footer class="foot">IntentBridge prototype, INF 385T. Question shares come from a keyword count over 37,035 Amazon-PQA questions on 1,243 laptop backpacks.</footer>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
