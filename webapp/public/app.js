@@ -27,8 +27,7 @@
 
   const aiActive = () => S.on && (S.key || serverKey);
   function paintPill() {
-    $('aiPill').classList.toggle('on', aiActive());
-    $('aiPillText').textContent = aiActive() ? 'AI on' : 'AI off';
+    $('aiPill').title = aiActive() ? 'AI is on' : 'Rules only (AI is off)';
   }
   function headers() {
     const h = { 'Content-Type': 'application/json' };
