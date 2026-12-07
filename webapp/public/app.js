@@ -50,6 +50,8 @@
   $('aiPill').onclick = () => openSettings($('settings').hidden);
   $('cancelSettings').onclick = () => { openSettings(false); $('aiPill').focus(); };
   $('aiOn').onchange = () => $('aiFields').classList.toggle('off', !$('aiOn').checked);
+  // typing a key turns AI on, so the fields never look locked
+  $('apiKey').addEventListener('input', () => { if ($('apiKey').value.trim()) { $('aiOn').checked = true; $('aiFields').classList.remove('off'); } });
   $('settingsForm').onsubmit = (e) => {
     e.preventDefault();
     localStorage.setItem('ib_ai_on', $('aiOn').checked ? '1' : '0');
