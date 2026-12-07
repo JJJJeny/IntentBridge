@@ -94,8 +94,9 @@ Where this document leaves room, the notebook decides as follows (also listed at
 | Topic | Decision |
 |---|---|
 | Step | One Supervisor action (research, ask merchant, or redraft) plus the draft and Verifier check that follow it. Max 6 per gap. |
+| Research lookups | Each research call returns the product's approved sources that best match the query, up to `SOURCES_PER_STEP = 3`. The Supervisor picks only the query; it cannot tell the Researcher to skip sources (see the README, "C2 research fix"). |
 | Verifier retries | The gap stops as `needs_human` after the 3rd failed check (first try + 2 retries). |
-| No-progress stop | The same Supervisor assignment, escalation, or draft twice in one gap (free-text fields ignored) stops the gap as `needs_human`. |
+| No-progress stop | The same Supervisor assignment, escalation, or draft twice in one gap (free-text fields ignored) is counted and stopped. A repeated **research** assignment escalates the gap to the merchant instead of ending it (see the README, "C2 research fix"); a repeated escalation or draft stops the gap as `needs_human`. |
 | Answerability | Every attribute a question needs has a value on the page: a published structured value, or a value the `01` extraction rules find in the page text. Two values for laptop size, capacity, weight, or water resistance count as conflicting (not answerable). |
 | Gaps on test products | Agents never see test questions, so a product's missing attributes are ranked by the questions they block on that product (dev only) and by how often dev shoppers ask about them. |
 | Merchant simulator approval | Approves a value that matches any value the original listing stated for that attribute (`all_values`). |
@@ -104,3 +105,6 @@ Where this document leaves room, the notebook decides as follows (also listed at
 | No-quarantine ablation | The Researcher's notes and the full raw source text reach the Writer; the notes reach the Supervisor. |
 | Parallel gaps | `PARALLEL_GAPS` gaps run at once (default 4). Threads share one lock and release it only while waiting for the model, so state changes stay one at a time. |
 | Several runs in one runtime | `start_run(run_id, condition, ablation, asins, parses)` opens or resumes a run; `03_baselines` and `04_evaluation` use it. |
+| Merchant budget (`MERCHANT_BUDGET`, off by default) | At most N merchant questions per run, counted at the gateway (a format re-ask counts). C2 researches every gap first; gaps that still need the merchant wait (`waiting_merchant`), then one Supervisor call gives the N questions to the most valuable ones and the rest stop as `gave_up`. C1 asks gap by gap until the questions run out. Used by `07`. |
+| Keep researching (`MIN_RESEARCH_QUERIES`, 1 = off by default) | C2 Supervisor code policy: a gap must try N different research queries (from a fixed keyword list per attribute) before a give-up or a merchant request is accepted. `07` uses 2 for C2. |
+| Auto-approve safe values (`AUTO_APPROVE_SAFE`, off by default) | No approval card for a checked value that is low risk and from an approved source, or that is the merchant's own answer. High-risk facts still go to the merchant. Same rule for C1 (code checks) and C2 (code checks + Verifier). Used by `07`. |

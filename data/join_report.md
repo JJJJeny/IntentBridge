@@ -12,12 +12,16 @@ Source: Amazon-PQA `backpacks` (questions and product text are in the same row, 
 | Questions kept (<= 12 per product) | 584 |
 | Questions mentioning a schema attribute (keyword heuristic) | 57% |
 | Gaps | 204 (156 in approved sources, 48 merchant only) |
+| Extra held-out products (`heldout`, seed 142, not in the 50) | 15 |
+| ... their questions | 167 |
+| ... their gaps | 64 (56 in approved sources, 8 merchant only) |
 
 ## Split
 
 | split   |   products |   questions |
 |:--------|-----------:|------------:|
 | dev     |         16 |         184 |
+| heldout |         15 |         167 |
 | test    |         34 |         400 |
 
 ## Gaps per attribute
