@@ -103,7 +103,7 @@
             <h1 id="scoreHeadline"></h1>
             <p class="lead" id="scoreSub"></p>
           </div>
-          <p class="figure"><span id="scoreFig"></span><small>AI match</small></p>
+          <p class="figure" id="scoreFigBox"><em class="was" id="scoreWas" hidden></em><span id="scoreFig"></span><small id="scoreFigLabel">AI match</small></p>
         </div>
         <div class="meter" id="meterBefore" role="img"></div>
         <p class="legend"><span><i class="sw known"></i>Answered now</span><span id="legendPending" hidden><i class="sw pending"></i>Answered after your fixes</span><span><i class="sw missing"></i>Not answered</span></p>
@@ -132,32 +132,45 @@
     <!-- 4. After -->
     <section id="viewAfter" class="view">
       <div class="score">
-        <h1 id="afterHeadline"></h1>
-        <p class="lead" id="afterSub"></p>
+        <div class="score-head">
+          <div>
+            <h1 id="afterHeadline"></h1>
+            <p class="lead" id="afterSub"></p>
+          </div>
+          <p class="figure up"><em class="was" id="afterWas"></em><span id="afterFig"></span><small>AI match</small></p>
+        </div>
         <div class="meter" id="meterAfter" role="img"></div>
         <p class="legend"><span><i class="sw known"></i>Answered before</span><span><i class="sw new"></i>Newly answered</span><span><i class="sw missing"></i>Still not answered</span></p>
-        <table class="qtable after-q" id="afterTable"></table>
       </div>
 
-      <div class="after-grid">
-        <div class="panel">
-          <div class="panel-head">
-            <h2>Updated description</h2>
-            <div class="row">
-              <button class="btn quiet sm" id="copyBtn" type="button">Copy text</button>
-              <button class="btn quiet sm" id="downloadBtn" type="button">Download .txt</button>
-            </div>
+      <div class="next" id="nextBox" hidden>
+        <div>
+          <h2 id="nextHead"></h2>
+          <p class="sub" id="nextSub"></p>
+        </div>
+        <button class="btn quiet" id="backBtn" type="button">Back to the gaps</button>
+      </div>
+
+      <div class="panel out-panel">
+        <div class="panel-head">
+          <h2>Your updated description</h2>
+          <div class="row">
+            <button class="btn quiet sm" id="copyBtn" type="button">Copy text</button>
+            <button class="btn quiet sm" id="downloadBtn" type="button">Download .txt</button>
           </div>
-          <pre class="page-out" id="pageOut"></pre>
         </div>
-        <div class="panel">
-          <div class="panel-head"><h2>What we added</h2></div>
+        <pre class="page-out" id="pageOut"></pre>
+        <p class="error" id="applyErrors"></p>
+        <details class="qtable-wrap">
+          <summary id="addedSummary">Where the new lines came from</summary>
           <ul class="added" id="addedList"></ul>
-          <p class="error" id="applyErrors"></p>
-        </div>
+        </details>
+        <details class="qtable-wrap">
+          <summary>See all ten questions</summary>
+          <table class="qtable after-q" id="afterTable"></table>
+        </details>
       </div>
       <div class="row center">
-        <button class="btn quiet" id="backBtn" type="button">Back to the gaps</button>
         <button class="btn primary" id="restartBtn2" type="button">Check another product</button>
       </div>
     </section>

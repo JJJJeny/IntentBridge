@@ -149,14 +149,26 @@
   }
   const pct = (qs) => qs.reduce((s, q) => s + q.share, 0);
 
+  // Big number: counts from its current value to the new one, then pulses once.
+  function countTo(el, to) {
+    const from = parseInt(el.textContent, 10);
+    if (Number.isNaN(from) || from === to || matchMedia('(prefers-reduced-motion: reduce)').matches) { el.textContent = `${to}%`; return; }
+    const t0 = performance.now(), dur = 450;
+    cancelAnimationFrame(el._raf);
+    const step = (t) => {
+      const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = `${Math.round(from + (to - from) * e)}%`;
+      if (k < 1) el._raf = requestAnimationFrame(step);
+    };
+    el._raf = requestAnimationFrame(step);
+    el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump');
+  }
+
   // ---------------------------------------------------------------- results
   function renderResult() {
     const R = RESULT;
     $('scoreHeadline').textContent = R.answered === R.total ? 'Your page answers every common shopper question.'
       : `Your page answers ${R.answered} of ${R.total} common shopper questions.`;
-    $('scoreSub').textContent = R.score >= 90 ? 'AI assistants can answer shoppers from your page.'
-      : R.score >= 40 ? 'AI assistants can answer some questions, and will say "not sure" to the rest.'
-        : 'For most questions, an AI assistant would have to say "not sure".';
     $('scoreFig').textContent = `${R.score}%`;
     paintMeter();
     $('qTable').innerHTML = '<tbody>' + R.questions.map((q) => `<tr>
@@ -325,8 +337,22 @@
     const plus = acc.reduce((s, x) => s + (RESULT.questions.find((q) => q.attribute === x.attribute)?.share || 0), 0);
     $('dockCount').textContent = `${acc.length} fix${acc.length === 1 ? '' : 'es'}`;
     $('dockFrom').textContent = `${RESULT.score}%`;
-    $('dockTo').textContent = `${Math.min(100, Math.round(base + plus))}%`;
+    const to = Math.min(100, Math.round(base + plus)), R = RESULT;
+    $('dockTo').textContent = `${to}%`;
     $('applyBtn').disabled = acc.length === 0;
+    // The big number shows the score the page will have with the fixes chosen so far.
+    const any = acc.length > 0;
+    $('scoreFigBox').classList.toggle('up', any);
+    $('scoreWas').hidden = !any;
+    $('scoreWas').innerHTML = `Now <s>${R.score}%</s>`;
+    $('scoreFigLabel').textContent = any ? 'AI match with your fixes' : 'AI match';
+    countTo($('scoreFig'), any ? to : R.score);
+    const n = R.answered + acc.length;
+    $('scoreSub').textContent = any
+      ? `With your ${acc.length} fix${acc.length === 1 ? '' : 'es'}, an AI assistant could answer ${n} of ${R.total}. Click "Update my page" when you're done.`
+      : R.score >= 90 ? 'AI assistants can answer shoppers from your page.'
+        : R.score >= 40 ? 'AI assistants can answer some questions, and will say "not sure" to the rest.'
+          : 'For most questions, an AI assistant would have to say "not sure". Add the fixes below to raise it.';
     paintMeter();
   }
 
@@ -348,7 +374,10 @@
     const before = Object.fromEntries(RESULT.questions.map((q) => [q.attribute, q.status]));
     $('afterHeadline').textContent = A.answered === A.total ? 'Your page now answers every common shopper question.'
       : `Your page now answers ${A.answered} of ${A.total} common shopper questions.`;
-    $('afterSub').textContent = `AI match went from ${A.score_before}% to ${A.score}%. Copy the updated text into your store.`;
+    $('afterSub').textContent = `AI match went from ${A.score_before}% to ${A.score}%. Copy the updated description below into your store.`;
+    $('afterWas').innerHTML = `Before <s>${A.score_before}%</s>`;
+    $('afterFig').textContent = `${A.score_before}%`;
+    setTimeout(() => countTo($('afterFig'), A.score), 250);
     const kind = (q) => before[q.attribute] === 'known' ? 'known' : q.status === 'known' ? 'new' : 'missing';
     const was = pct(A.questions.filter((q) => kind(q) === 'known')), added = pct(A.questions.filter((q) => kind(q) === 'new'));
     meter($('meterAfter'), [['known', was, `${A.score_before}%`], ['new', added, `+${A.score - A.score_before}%`], ['missing', 100 - was - added]], true);
@@ -360,6 +389,14 @@
       <td class="val">${q.status === 'known' ? esc(q.values.join(', ')) : ''}</td><td class="num">${q.share}%</td></tr>`).join('') + '</tbody>';
     const newLines = new Set(A.added.map((x) => `- ${x.line}`));
     $('pageOut').innerHTML = A.text.split('\n').map((l) => newLines.has(l) ? `<mark>${esc(l)}<b>NEW</b></mark>` : esc(l)).join('\n');
+    const left = A.questions.filter((q) => q.status !== 'known').sort((x, y) => y.share - x.share);
+    $('nextBox').hidden = left.length === 0;
+    if (left.length) {
+      const worth = Math.round(pct(left));
+      $('nextHead').textContent = `${left.length} question${left.length === 1 ? '' : 's'} still unanswered, worth up to ${worth}% more`;
+      $('nextSub').textContent = left.slice(0, 3).map((q) => `${q.label} (${q.share}%)`).join(', ') + (left.length > 3 ? ', and more.' : '.');
+    }
+    $('addedSummary').textContent = `Where the ${A.added.length} new line${A.added.length === 1 ? '' : 's'} came from`;
     $('addedList').innerHTML = A.added.map((x) => `<li><strong>${esc(x.label)}: ${esc(x.shown)}</strong>
       <span class="src">${x.from === 'file' ? `From your spec sheet: “${esc(x.quote)}”` : 'From you'}${x.written_by === 'ai' ? '. Line written by AI and checked.' : ''}</span></li>`).join('');
     $('applyErrors').textContent = A.errors.length ? 'Not added: ' + A.errors.map((e) => `${e.label} (${e.why.join('; ')})`).join(', ') : '';

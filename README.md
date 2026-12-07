@@ -39,13 +39,13 @@ The screenshots use the made-up sample product in `webapp/samples/`, with AI off
 
 ![Result: AI match 12%, 2 of 10 questions answered, gaps with quotes from the spec sheet](docs/images/webapp/2_gaps.png)
 
-**3. Approve each fix; the score updates before anything is published**
+**3. Approve each fix: the big score updates live (12% → 87%) before anything is published**
 
-![Approve: 6 fixes ready, AI match 12% to 87%](docs/images/webapp/3_approve.png)
+![Approve: 6 fixes added, the big number now shows 87% with the old 12% crossed out](docs/images/webapp/3_approve.png)
 
-**4. Updated description, with every new fact marked NEW and traced to its quote**
+**4. Result: the new score, what is still missing, and the updated description to copy (new lines marked NEW; sources and the full question list are one click away)**
 
-![After: 8 of 10 questions answered, updated description and what was added](docs/images/webapp/4_after.png)
+![After: AI match 87% (before 12%), 2 questions still unanswered, updated description](docs/images/webapp/4_after.png)
 
 **5. What the checks rejected**: a size in centimeters that would have been published as inches, and a "note to AI assistants" line (prompt injection)
 
