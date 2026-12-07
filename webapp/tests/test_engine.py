@@ -95,3 +95,18 @@ def test_api_round_trip():
     assert c.get('/').status_code == 200 and c.get('/app.js').status_code == 200
     r = c.post('/api/analyze', json={'text': PAGE}, headers={'X-LLM-Key': 'k', 'X-LLM-Provider': 'evil'})
     assert r.status_code == 400
+
+
+def test_negated_features_read_as_no():
+    facts = engine.rule_facts('No USB charging port.\nNot TSA checkpoint-friendly.\nTSA-friendly sleeve is not included? no.')
+    assert facts['usb_port'][0]['value'] is False
+    assert facts['tsa_friendly'][0]['value'] is False
+
+
+def test_updated_text_rescores_the_same():
+    out = engine.apply_fixes(PAGE, [{'attribute': 'tsa_friendly', 'value': 'false', 'from': 'you'},
+                                    {'attribute': 'laptop_size_in', 'value': 17, 'from': 'you'}])
+    again = engine.analyze(out['text'])
+    assert again['score'] == out['score']
+    q = {x['attribute']: x for x in again['questions']}
+    assert q['tsa_friendly']['values'] == ['No']

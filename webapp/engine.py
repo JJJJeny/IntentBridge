@@ -98,10 +98,22 @@ def ex_material(t):
     return None
 
 
-def ex_usb(t):        return True if re.search(r'\busb\b', t, re.I) and re.search(r'port|charg', t, re.I) else None
-def ex_tsa(t):        return True if re.search(r'\btsa\b', t, re.I) else None
-def ex_bottle(t):     return True if re.search(r'bottle', t, re.I) else None
-def ex_antitheft(t):  return True if re.search(r'anti[\s-]?theft', t, re.I) else None
+# Web-app addition (not in 01): "No USB port" / "not TSA-friendly" / "without a bottle pocket" means False,
+# so a page that says a feature is missing still answers the question, with "no".
+_NEG = r'\b(?:no|not|non|without|lacks?)\b[\s-]+(?:\w+[\s-]+){0,2}'
+
+
+def _feature(t, pat, extra=None):
+    m = re.search(pat, t, re.I)
+    if not m or (extra and not re.search(extra, t, re.I)):
+        return None
+    return False if re.search(_NEG + r'(?:' + pat + r')', t, re.I) else True
+
+
+def ex_usb(t):        return _feature(t, r'\busb\b', r'port|charg')
+def ex_tsa(t):        return _feature(t, r'\btsa\b')
+def ex_bottle(t):     return _feature(t, r'(?:water\s+)?bottle')
+def ex_antitheft(t):  return _feature(t, r'anti[\s-]?theft')
 
 
 EXTRACTORS = {
