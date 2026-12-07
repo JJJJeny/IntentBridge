@@ -25,6 +25,16 @@ Test → Diagnose → Plan → Research → Draft → Verify (reflect, retry) �
 
 Full design: [docs/architecture.md](docs/architecture.md)
 
+## Web demo for merchants
+
+A merchant pastes or uploads a laptop-backpack product description (and, if they have one, a supplier spec sheet). The app shows an **AI match** score: the share of the 10 most common shopper questions an AI assistant could answer from the page, weighted by how often shoppers ask them (37,035 Amazon-PQA questions). Then it walks the merchant through each missing fact. Facts found in the spec sheet come with the exact line they came from, and nothing is added until the merchant clicks **Add**. The same code checks as the agents (verbatim quote, cm-vs-inch unit check, prompt-injection scan) run on every value.
+
+| 1. Paste your page | 2. Fill the gaps | 3. Before and after |
+|---|---|---|
+| ![Input](docs/screenshots/webapp_1_input.png) | ![Fill the gaps](docs/screenshots/webapp_2_fill_gaps.png) | ![After](docs/screenshots/webapp_3_after.png) |
+
+Run it locally: `cd webapp && pip install -r requirements.txt && python3 -m uvicorn app:app --port 8000`, then open http://localhost:8000 and click **Use the sample product**. AI is optional (bring your own key in Settings). Details: [webapp/README.md](webapp/README.md)
+
 ## C2 research fix (branch `claude/c2-research-fix`)
 
 The first full test run showed C2 (multi-agent) scoring about the same as C1 (single-agent loop). The audit logs show why: a bug made C2's Researcher read nothing on many of its research calls. This branch fixes it.
@@ -112,8 +122,10 @@ IntentBridge/
 │   ├── evaluation.md          # conditions, metrics, ablations
 │   ├── security.md            # threat model, defenses, red-team plan, governance
 │   ├── demo.md                # Gradio demo app and script
+│   ├── screenshots/           # web demo screenshots
 │   ├── professor_feedback.md  # feedback → what we do about it
 │   └── plan.md                # week-by-week plan and owners
+├── webapp/                    # merchant web demo (FastAPI + plain HTML/JS)
 ├── notebooks/                 # all code lives in Colab notebooks
 │   └── README.md
 ├── data/                      # our derived files (raw Amazon data is gitignored)
