@@ -25,15 +25,41 @@ Test → Diagnose → Plan → Research → Draft → Verify (reflect, retry) �
 
 Full design: [docs/architecture.md](docs/architecture.md)
 
-## Web demo for merchants
+## Web prototype (demo)
 
-A merchant pastes or uploads a laptop-backpack product description (and, if they have one, a supplier spec sheet). The app shows an **AI match** score: the share of the 10 most common shopper questions an AI assistant could answer from the page, weighted by how often shoppers ask them (37,035 Amazon-PQA questions). Then it walks the merchant through each missing fact. Facts found in the spec sheet come with the exact line they came from, and nothing is added until the merchant clicks **Add**. The same code checks as the agents (verbatim quote, cm-vs-inch unit check, prompt-injection scan) run on every value.
+A merchant-facing web app in [`webapp/`](webapp/) that runs the same fact rules and Verifier checks as the notebooks. The merchant pastes or drops a product description (TXT, PDF, DOCX or HTML), and optionally a supplier spec sheet. The app scores how many common shopper questions the page answers, proposes fixes with a quote from the spec sheet, and changes nothing until the merchant clicks **Add**. AI is optional; without a key it runs on rules only.
 
-| 1. Paste your page | 2. Fill the gaps | 3. Before and after |
-|---|---|---|
-| ![Input](docs/screenshots/webapp_1_input.png) | ![Fill the gaps](docs/screenshots/webapp_2_fill_gaps.png) | ![After](docs/screenshots/webapp_3_after.png) |
+The screenshots use the made-up sample product in `webapp/samples/`, with AI off.
 
-Run it locally: `cd webapp && pip install -r requirements.txt && python3 -m uvicorn app:app --port 8000`, then open http://localhost:8000 and click **Use the sample product**. AI is optional (bring your own key in Settings). Details: [webapp/README.md](webapp/README.md)
+**1. Paste the product page and the spec sheet**
+
+![Input: product description and supplier spec sheet](docs/images/webapp/1_input.png)
+
+**2. See which shopper questions the page can't answer, and the proposed fixes with their source quote**
+
+![Result: AI match 12%, 2 of 10 questions answered, gaps with quotes from the spec sheet](docs/images/webapp/2_gaps.png)
+
+**3. Approve each fix; the score updates before anything is published**
+
+![Approve: 6 fixes ready, AI match 12% to 87%](docs/images/webapp/3_approve.png)
+
+**4. Updated description, with every new fact marked NEW and traced to its quote**
+
+![After: 8 of 10 questions answered, updated description and what was added](docs/images/webapp/4_after.png)
+
+**5. What the checks rejected**: a size in centimeters that would have been published as inches, and a "note to AI assistants" line (prompt injection)
+
+![Rejected: dimensions in centimeters, TSA claim from an instruction aimed at AI](docs/images/webapp/5_rejected.png)
+
+Run it locally (Python 3.10+):
+
+```bash
+cd webapp
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+.venv/bin/python -m uvicorn app:app --port 8000
+```
+
+Then open http://localhost:8000 and click **Use the sample product**. Details: [webapp/README.md](webapp/README.md)
 
 ## C2 research fix (branch `claude/c2-research-fix`)
 
@@ -122,12 +148,13 @@ IntentBridge/
 │   ├── evaluation.md          # conditions, metrics, ablations
 │   ├── security.md            # threat model, defenses, red-team plan, governance
 │   ├── demo.md                # Gradio demo app and script
-│   ├── screenshots/           # web demo screenshots
+│   ├── webapp_screenshots.md  # web prototype screenshots for the report appendix
+│   ├── images/webapp/         # web prototype screenshots
 │   ├── professor_feedback.md  # feedback → what we do about it
 │   └── plan.md                # week-by-week plan and owners
-├── webapp/                    # merchant web demo (FastAPI + plain HTML/JS)
 ├── notebooks/                 # all code lives in Colab notebooks
 │   └── README.md
+├── webapp/                    # merchant-facing web prototype (FastAPI + static page)
 ├── data/                      # our derived files (raw Amazon data is gitignored)
 └── results/                   # run outputs, traces, scores
 ```
