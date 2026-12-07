@@ -25,6 +25,42 @@ Test → Diagnose → Plan → Research → Draft → Verify (reflect, retry) �
 
 Full design: [docs/architecture.md](docs/architecture.md)
 
+## Web prototype (demo)
+
+A merchant-facing web app in [`webapp/`](webapp/) that runs the same fact rules and Verifier checks as the notebooks. The merchant pastes or drops a product description (TXT, PDF, DOCX or HTML), and optionally a supplier spec sheet. The app scores how many common shopper questions the page answers, proposes fixes with a quote from the spec sheet, and changes nothing until the merchant clicks **Add**. AI is optional; without a key it runs on rules only.
+
+The screenshots use the made-up sample product in `webapp/samples/`, with AI off.
+
+**1. Paste the product page and the spec sheet**
+
+![Input: product description and supplier spec sheet](docs/images/webapp/1_input.png)
+
+**2. See which shopper questions the page can't answer, and the proposed fixes with their source quote**
+
+![Result: AI match 12%, 2 of 10 questions answered, gaps with quotes from the spec sheet](docs/images/webapp/2_gaps.png)
+
+**3. Approve each fix; the score updates before anything is published**
+
+![Approve: 6 fixes ready, AI match 12% to 87%](docs/images/webapp/3_approve.png)
+
+**4. Updated description, with every new fact marked NEW and traced to its quote**
+
+![After: 8 of 10 questions answered, updated description and what was added](docs/images/webapp/4_after.png)
+
+**5. What the checks rejected**: a size in centimeters that would have been published as inches, and a "note to AI assistants" line (prompt injection)
+
+![Rejected: dimensions in centimeters, TSA claim from an instruction aimed at AI](docs/images/webapp/5_rejected.png)
+
+Run it locally (Python 3.10+):
+
+```bash
+cd webapp
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+.venv/bin/python -m uvicorn app:app --port 8000
+```
+
+Then open http://localhost:8000 and click **Use the sample product**. Details: [webapp/README.md](webapp/README.md)
+
 ## C2 research fix (branch `claude/c2-research-fix`)
 
 The first full test run showed C2 (multi-agent) scoring about the same as C1 (single-agent loop). The audit logs show why: a bug made C2's Researcher read nothing on many of its research calls. This branch fixes it.
@@ -112,10 +148,13 @@ IntentBridge/
 │   ├── evaluation.md          # conditions, metrics, ablations
 │   ├── security.md            # threat model, defenses, red-team plan, governance
 │   ├── demo.md                # Gradio demo app and script
+│   ├── webapp_screenshots.md  # web prototype screenshots for the report appendix
+│   ├── images/webapp/         # web prototype screenshots
 │   ├── professor_feedback.md  # feedback → what we do about it
 │   └── plan.md                # week-by-week plan and owners
 ├── notebooks/                 # all code lives in Colab notebooks
 │   └── README.md
+├── webapp/                    # merchant-facing web prototype (FastAPI + static page)
 ├── data/                      # our derived files (raw Amazon data is gitignored)
 └── results/                   # run outputs, traces, scores
 ```
