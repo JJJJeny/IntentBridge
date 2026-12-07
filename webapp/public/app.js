@@ -138,23 +138,14 @@
     show('viewResult');
   }
 
-  // ---------------------------------------------------------------- the coverage strip
-  // One block per shopper question, width = how often shoppers ask it, colour = answered or not.
-  function strip(el, questions, stateOf, animateFrom) {
-    el.innerHTML = questions.map((q) => {
-      const st = animateFrom ? animateFrom(q) : stateOf(q);
-      return `<div class="seg ${st}" data-a="${q.attribute}" style="flex:${q.share} 1 0" title="${esc(q.question)} (${q.share}% of questions)">${q.share >= 10 ? `<span class="lab">${esc(q.label)}</span>` : ''}</div>`;
-    }).join('');
-    const answered = questions.filter((q) => stateOf(q) === 'known').length;
-    el.setAttribute('aria-label', `${answered} of ${questions.length} shopper questions answered`);
-    if (animateFrom) {
-      const segs = [...el.children];
-      segs.forEach((s, i) => {
-        const q = questions[i];
-        if (animateFrom(q) !== stateOf(q)) setTimeout(() => { s.className = `seg ${stateOf(q)}`; }, 250 + i * 70);
-      });
-    }
+  // ---------------------------------------------------------------- the AI match bar
+  // One bar from 0 to 100%. parts = [[kind, percent, label?], ...]
+  function meter(el, parts, animate) {
+    el.innerHTML = parts.filter(([, w]) => w > 0).map(([kind, w, label]) =>
+      `<div class="part ${kind}" style="width:${animate && kind === 'new' ? 0 : w}%" data-w="${w}">${label && w >= 9 ? `<span>${esc(label)}</span>` : ''}</div>`).join('');
+    if (animate) requestAnimationFrame(() => requestAnimationFrame(() => el.querySelectorAll('.part.new').forEach((p) => { p.style.width = p.dataset.w + '%'; })));
   }
+  const pct = (qs) => qs.reduce((s, q) => s + q.share, 0);
 
   // ---------------------------------------------------------------- results
   function renderResult() {
@@ -165,7 +156,7 @@
       : R.score >= 40 ? 'AI assistants can answer some questions, and will say "not sure" to the rest.'
         : 'For most questions, an AI assistant would have to say "not sure".';
     $('scoreFig').textContent = `${R.score}%`;
-    strip($('stripBefore'), R.questions, (q) => previewState(q));
+    paintMeter();
     $('qTable').innerHTML = '<tbody>' + R.questions.map((q) => `<tr>
         <td>${esc(q.question)}</td>
         <td><span class="status ${q.status}">${ICON[q.status]}${STATUS_WORD[q.status]}</span></td>
@@ -183,6 +174,15 @@
     $('ignoredBox').hidden = ign.length === 0;
     $('ignoredList').innerHTML = ign.map((x) => `<li><strong>${esc(LABEL[x.attribute] || x.attribute)}</strong> ${esc(x.value)} <span class="fine">(${x.where === 'file' ? 'spec sheet' : 'page'})</span>: ${esc((x.why || []).join('; '))}</li>`).join('');
     updateDock();
+  }
+
+  function paintMeter() {
+    const qs = RESULT.questions;
+    const known = pct(qs.filter((q) => q.status === 'known'));
+    const pending = pct(qs.filter((q) => q.status !== 'known' && previewState(q) === 'pending'));
+    meter($('meterBefore'), [['known', known, `${RESULT.score}%`], ['pending', pending, `+${Math.round(pending)}%`], ['missing', 100 - known - pending]]);
+    $('legendPending').hidden = pending === 0;
+    $('meterBefore').setAttribute('aria-label', `AI match ${RESULT.score}%`);
   }
 
   function previewState(q) {
@@ -325,10 +325,7 @@
     $('dockFrom').textContent = `${RESULT.score}%`;
     $('dockTo').textContent = `${Math.min(100, Math.round(base + plus))}%`;
     $('applyBtn').disabled = acc.length === 0;
-    document.querySelectorAll('#stripBefore .seg').forEach((s) => {
-      const q = RESULT.questions.find((x) => x.attribute === s.dataset.a);
-      s.className = `seg ${previewState(q)}`;
-    });
+    paintMeter();
   }
 
   // ---------------------------------------------------------------- apply
@@ -350,9 +347,15 @@
     $('afterHeadline').textContent = A.answered === A.total ? 'Your page now answers every common shopper question.'
       : `Your page now answers ${A.answered} of ${A.total} common shopper questions.`;
     $('afterSub').textContent = `AI match went from ${A.score_before}% to ${A.score}%. Copy the updated text into your store.`;
-    strip($('stripA1'), RESULT.questions, (q) => before[q.attribute]);
-    strip($('stripA2'), A.questions, (q) => q.status, (q) => before[q.attribute]);
-    $('numA1').textContent = `${A.score_before}%`; $('numA2').textContent = `${A.score}%`;
+    const kind = (q) => before[q.attribute] === 'known' ? 'known' : q.status === 'known' ? 'new' : 'missing';
+    const was = pct(A.questions.filter((q) => kind(q) === 'known')), added = pct(A.questions.filter((q) => kind(q) === 'new'));
+    meter($('meterAfter'), [['known', was, `${A.score_before}%`], ['new', added, `+${A.score - A.score_before}%`], ['missing', 100 - was - added]], true);
+    $('meterAfter').setAttribute('aria-label', `AI match ${A.score_before}% before, ${A.score}% after`);
+    const WORD = { known: 'Answered before', new: 'Newly answered', missing: 'Still not answered' };
+    const order = { new: 0, known: 1, missing: 2 };
+    $('afterTable').innerHTML = '<tbody>' + [...A.questions].sort((x, y) => order[kind(x)] - order[kind(y)] || y.share - x.share).map((q) => `<tr>
+      <td>${esc(q.question)}</td><td><span class="status ${kind(q)}">${ICON[kind(q) === 'new' ? 'known' : kind(q)]}${WORD[kind(q)]}</span></td>
+      <td class="val">${q.status === 'known' ? esc(q.values.join(', ')) : ''}</td><td class="num">${q.share}%</td></tr>`).join('') + '</tbody>';
     const newLines = new Set(A.added.map((x) => `- ${x.line}`));
     $('pageOut').innerHTML = A.text.split('\n').map((l) => newLines.has(l) ? `<mark>${esc(l)}<b>NEW</b></mark>` : esc(l)).join('\n');
     $('addedList').innerHTML = A.added.map((x) => `<li><strong>${esc(x.label)}: ${esc(x.shown)}</strong>

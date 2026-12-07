@@ -105,8 +105,9 @@
           </div>
           <p class="figure"><span id="scoreFig"></span><small>AI match</small></p>
         </div>
-        <div class="strip" id="stripBefore" role="img"></div>
-        <p class="fine">Each block is one shopper question, sized by how often shoppers ask it (37,035 laptop-backpack questions on Amazon). AI match is the share an AI assistant could answer from your page.</p>
+        <div class="meter" id="meterBefore" role="img"></div>
+        <p class="legend"><span><i class="sw known"></i>Answered now</span><span id="legendPending" hidden><i class="sw pending"></i>Answered after your fixes</span><span><i class="sw missing"></i>Not answered</span></p>
+        <p class="fine">AI match is the share of shopper questions an AI assistant could answer from your page. Questions shoppers ask more often count more (based on 37,035 laptop-backpack questions on Amazon).</p>
         <details class="qtable-wrap">
           <summary>See all ten questions</summary>
           <table class="qtable" id="qTable"></table>
@@ -133,10 +134,9 @@
       <div class="score">
         <h1 id="afterHeadline"></h1>
         <p class="lead" id="afterSub"></p>
-        <div class="compare">
-          <span class="cmp-label">Before</span><div class="strip slim" id="stripA1"></div><span class="cmp-num" id="numA1"></span>
-          <span class="cmp-label">After</span><div class="strip slim" id="stripA2"></div><span class="cmp-num strong" id="numA2"></span>
-        </div>
+        <div class="meter" id="meterAfter" role="img"></div>
+        <p class="legend"><span><i class="sw known"></i>Answered before</span><span><i class="sw new"></i>Newly answered</span><span><i class="sw missing"></i>Still not answered</span></p>
+        <table class="qtable after-q" id="afterTable"></table>
       </div>
 
       <div class="after-grid">
