@@ -26,7 +26,7 @@ import engine
 
 HERE = Path(__file__).parent
 MAX_TEXT = 30_000
-MAX_FILE_BYTES = 5 * 1024 * 1024
+MAX_FILE_BYTES = 4 * 1024 * 1024   # Vercel caps request bodies at 4.5 MB
 
 # Only these model endpoints can be called, so the server cannot be pointed at any URL.
 BASE_URLS = {
@@ -128,7 +128,7 @@ def _docx_to_text(data: bytes) -> str:
 async def read_file(file: UploadFile = File(...)):
     data = await file.read(MAX_FILE_BYTES + 1)
     if len(data) > MAX_FILE_BYTES:
-        raise HTTPException(413, 'That file is over 5 MB.')
+        raise HTTPException(413, 'That file is over 4 MB.')
     name = (file.filename or '').lower()
     try:
         if name.endswith('.pdf'):
