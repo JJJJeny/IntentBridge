@@ -18,6 +18,8 @@ from pathlib import Path
 from fastapi import FastAPI, File, HTTPException, Request, UploadFile
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
+from typing import List, Optional, Union
+
 from pydantic import BaseModel, Field
 
 import engine
@@ -59,16 +61,16 @@ class AnalyzeIn(BaseModel):
 
 class Decision(BaseModel):
     attribute: str
-    value: str | float | bool
-    unit: str | None = None
-    quote: str | None = Field(None, max_length=2000)
+    value: Union[str, float, bool]
+    unit: Optional[str] = None
+    quote: Optional[str] = Field(None, max_length=2000)
     from_: str = Field('you', alias='from')
 
 
 class ApplyIn(BaseModel):
     text: str = Field(..., max_length=MAX_TEXT)
     file_text: str = Field('', max_length=MAX_TEXT)
-    decisions: list[Decision] = Field(default_factory=list, max_length=20)
+    decisions: List[Decision] = Field(default_factory=list, max_length=20)
 
 
 def _model_error(e: Exception):
