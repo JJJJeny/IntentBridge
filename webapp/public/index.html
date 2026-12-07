@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IntentBridge · Is your product page ready for AI shoppers?</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234f46e5'/><path d='M8 20c4-8 12-8 16 0' stroke='white' stroke-width='3' fill='none' stroke-linecap='round'/></svg>">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="8"/><path d="M8 20c4-8 12-8 16 0"/></svg></span>
+      <span class="brand-name">IntentBridge</span>
+    </div>
+    <button class="ai-pill" id="aiPill" type="button" aria-haspopup="dialog">
+      <span class="dot"></span><span id="aiPillText">AI off</span>
+      <svg viewBox="0 0 24 24" class="gear" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>
+    </button>
+  </header>
+
+  <main>
+    <!-- 1. Input -->
+    <section id="viewInput" class="view active">
+      <div class="hero">
+        <p class="eyebrow">For laptop backpack sellers</p>
+        <h1>Can AI shopping assistants answer questions about your product?</h1>
+        <p class="lead">Paste your product description. We test it against the 10 things shoppers ask most, then help you add what's missing.</p>
+      </div>
+
+      <div class="card input-card">
+        <div class="field-head">
+          <label for="pageText">Product description</label>
+          <button class="link" id="sampleBtn" type="button">Try a sample</button>
+        </div>
+        <div class="dropzone" id="dropPage">
+          <textarea id="pageText" rows="9" placeholder="Paste your title, bullet points and description here…"></textarea>
+          <div class="drop-hint"><span>or drop a file here</span> · <label class="link">browse<input type="file" id="filePage" accept=".txt,.md,.html,.htm,.pdf,.docx" hidden></label> <span class="muted">(.txt .pdf .docx .html)</span></div>
+        </div>
+
+        <details class="spec" id="specBox">
+          <summary>
+            <span class="plus" aria-hidden="true"></span>
+            <span><strong>Add a spec sheet</strong> <span class="muted">(optional)</span><br><span class="muted small">We'll look for missing facts there first, and show you the exact line we used.</span></span>
+          </summary>
+          <div class="dropzone" id="dropFile">
+            <textarea id="fileText" rows="6" placeholder="Paste a supplier spec sheet or product sheet…"></textarea>
+            <div class="drop-hint"><span>or drop a file here</span> · <label class="link">browse<input type="file" id="fileFile" accept=".txt,.md,.html,.htm,.pdf,.docx" hidden></label></div>
+          </div>
+        </details>
+
+        <div class="actions">
+          <button class="btn primary big" id="checkBtn" type="button">Check my page</button>
+        </div>
+        <p class="error" id="inputError" role="alert"></p>
+      </div>
+
+      <ol class="how">
+        <li><span>1</span>We read your page and find the facts it states.</li>
+        <li><span>2</span>We test it against common shopper questions.</li>
+        <li><span>3</span>You approve each fix. Nothing changes without you.</li>
+      </ol>
+    </section>
+
+    <!-- 2. Working -->
+    <section id="viewWork" class="view">
+      <div class="card work-card">
+        <div class="pulse" aria-hidden="true"></div>
+        <h2>Checking your page…</h2>
+        <ul class="steps" id="workSteps"></ul>
+      </div>
+    </section>
+
+    <!-- 3. Results -->
+    <section id="viewResult" class="view">
+      <div class="result-top">
+        <div class="card score-card">
+          <div class="gauge" id="gaugeBefore"></div>
+          <div>
+            <p class="eyebrow">AI match</p>
+            <h2 id="scoreHeadline"></h2>
+            <p class="muted" id="scoreSub"></p>
+            <p class="small muted info">AI match = the share of common shopper questions an AI assistant could answer from your page, weighted by how often shoppers ask them.</p>
+          </div>
+        </div>
+        <div class="card q-card">
+          <h3>What shoppers ask</h3>
+          <ul class="qlist" id="qList"></ul>
+        </div>
+      </div>
+
+      <div class="fix-head">
+        <div>
+          <h2>Fill the gaps</h2>
+          <p class="muted" id="fixSub"></p>
+        </div>
+        <button class="link" id="restartBtn1" type="button">Start over</button>
+      </div>
+      <div class="cards" id="cards"></div>
+
+      <details class="ignored" id="ignoredBox" hidden>
+        <summary>What we didn't use, and why</summary>
+        <ul id="ignoredList"></ul>
+      </details>
+
+    </section>
+
+    <!-- 4. After -->
+    <section id="viewAfter" class="view">
+      <div class="card after-card">
+        <div class="compare">
+          <div class="gauge small-g" id="gaugeA1"></div>
+          <svg class="arrow" viewBox="0 0 40 16" aria-hidden="true"><path d="M0 8h36m-6-6 6 6-6 6"/></svg>
+          <div class="gauge" id="gaugeA2"></div>
+        </div>
+        <h2 id="afterHeadline"></h2>
+        <p class="muted" id="afterSub"></p>
+      </div>
+
+      <div class="after-grid">
+        <div class="card">
+          <div class="field-head">
+            <h3>Your updated description</h3>
+            <div class="row">
+              <button class="btn ghost sm" id="copyBtn" type="button">Copy</button>
+              <button class="btn ghost sm" id="downloadBtn" type="button">Download</button>
+            </div>
+          </div>
+          <pre class="page-out" id="pageOut"></pre>
+        </div>
+        <div class="card">
+          <h3>What we added</h3>
+          <ul class="added" id="addedList"></ul>
+          <p class="error" id="applyErrors"></p>
+        </div>
+      </div>
+      <div class="actions center">
+        <button class="btn ghost" id="backBtn" type="button">Back to the gaps</button>
+        <button class="btn primary" id="restartBtn2" type="button">Check another product</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="dock" id="dock">
+    <div class="dock-inner">
+      <div class="dock-text"><strong id="dockCount">0 fixes</strong> <span class="muted">·</span> AI match <span id="dockFrom"></span> → <strong id="dockTo" class="accent"></strong></div>
+      <button class="btn primary" id="applyBtn" type="button" disabled>Update my page</button>
+    </div>
+  </div>
+
+  <footer class="foot">IntentBridge prototype · INF 385T · Shopper-question shares from a keyword count over 37,035 Amazon-PQA questions on laptop backpacks.</footer>
+
+  <!-- Settings -->
+  <dialog id="settings">
+    <form method="dialog" class="settings">
+      <h2>AI settings</h2>
+      <p class="muted">IntentBridge works without AI (it uses fixed rules). Turn AI on to also catch facts written in unusual ways and to write nicer bullet lines. Every AI answer still has to pass the same checks.</p>
+      <label class="switch-row"><input type="checkbox" id="aiOn"> <span>Use AI</span></label>
+      <div id="aiFields">
+        <label>Provider
+          <select id="provider">
+            <option value="portkey">Course key (Portkey)</option>
+            <option value="openai">OpenAI</option>
+          </select>
+        </label>
+        <label>API key
+          <input type="password" id="apiKey" autocomplete="off" placeholder="Paste your key" spellcheck="false">
+        </label>
+        <label>Model <span class="muted small">(leave empty for the default)</span>
+          <input type="text" id="model" placeholder="gpt-5-nano" spellcheck="false">
+        </label>
+        <p class="small muted lock">🔒 Your key is kept only in this browser and sent with your own requests. The server never saves it.</p>
+      </div>
+      <p class="small muted" id="serverKeyNote" hidden>This server already has a key set up, so AI can run without one here.</p>
+      <div class="actions end">
+        <button class="btn ghost" value="cancel" type="submit">Cancel</button>
+        <button class="btn primary" id="saveSettings" value="save" type="submit">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

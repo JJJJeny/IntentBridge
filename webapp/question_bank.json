@@ -1,0 +1,17 @@
+{
+  "about": "Ten product facts laptop-backpack shoppers ask about. 'share' = share of shopper questions that mention the fact, from a keyword count over 37,035 Amazon-PQA questions on 1,243 laptop backpacks (each with 10+ questions). The example questions are written by us, not copied from the dataset.",
+  "total_questions": 37035,
+  "products": 1243,
+  "facts": [
+    {"attribute": "laptop_size_in",      "share": 0.352, "question": "Will my 16-inch laptop fit?"},
+    {"attribute": "water_resistance",    "share": 0.083, "question": "Is it waterproof, or OK in the rain?"},
+    {"attribute": "dimensions_in",       "share": 0.080, "question": "What are the outside dimensions?"},
+    {"attribute": "usb_port",            "share": 0.060, "question": "Does it have a USB charging port?"},
+    {"attribute": "weight_lb",           "share": 0.040, "question": "How much does the bag weigh?"},
+    {"attribute": "water_bottle_pocket", "share": 0.031, "question": "Is there a pocket for a water bottle?"},
+    {"attribute": "anti_theft",          "share": 0.029, "question": "Does it have anti-theft features?"},
+    {"attribute": "material",            "share": 0.026, "question": "What material is it made of?"},
+    {"attribute": "capacity_l",          "share": 0.020, "question": "How many liters does it hold?"},
+    {"attribute": "tsa_friendly",        "share": 0.013, "question": "Is it TSA checkpoint-friendly?"}
+  ]
+}
