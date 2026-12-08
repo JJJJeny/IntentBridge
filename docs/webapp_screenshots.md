@@ -8,8 +8,8 @@ Draft appendix for the report. Each figure has a caption you can paste as is.
 
 | Course topic | Where it shows up |
 |---|---|
-| Grounding | Every proposed fact carries the exact line it came from (Figures A2, A4) |
-| Human in the loop | Nothing changes until the merchant clicks **Add**; the score shows before and after (Figure A3) |
+| Grounding | Every proposed fact carries the exact line it came from (Figure A2, and under the description in A4) |
+| Human in the loop | Nothing changes until the merchant clicks **Add**; the score updates live as fixes are approved (Figure A3) |
 | Verification | A size in centimeters is not accepted as inches (Figure A5) |
 | Security | A "note to AI assistants" line in the spec sheet is flagged as an instruction and ignored (Figure A5) |
 
@@ -23,11 +23,11 @@ Draft appendix for the report. Each figure has a caption you can paste as is.
 
 ![Figure A2](images/webapp/2_gaps.png)
 
-**Figure A3. Merchant approval.** After the merchant approves the six fixes, the bar previews the new score (12% → 87%) before the page is updated. Each fix can be undone.
+**Figure A3. Merchant approval.** Each time the merchant clicks **Add**, the big AI match number counts up to the score the page will have with the fixes chosen so far (here 12% → 87% after six fixes, with the old 12% crossed out). Nothing is published until the merchant clicks **Update my page**, and each fix can be undone.
 
 ![Figure A3](images/webapp/3_approve.png)
 
-**Figure A4. Result.** The page now answers 8 of 10 questions. New lines are marked NEW in the updated description, and each added fact lists the spec-sheet quote it came from. Dimensions and TSA stay unanswered because no valid source was found.
+**Figure A4. Result.** The page shows the three things the merchant needs: the new score (87%, before 12%), what is still missing and how much it is worth (dimensions and TSA-friendly, up to 13% more, with a way back to the gaps), and the updated description to copy, with new lines marked NEW. The spec-sheet quote behind each new line and the full ten-question table are collapsed below it.
 
 ![Figure A4](images/webapp/4_after.png)
 
