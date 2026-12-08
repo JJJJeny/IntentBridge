@@ -43,9 +43,7 @@ The screenshots use the made-up sample product in `webapp/samples/`, with AI off
 
 ![After: AI match 87% (before 12%), 2 questions still unanswered, updated description](docs/images/webapp/4_after.png)
 
-**4. What the checks rejected**: a size in centimeters that would have been published as inches, and a "note to AI assistants" line (prompt injection)
 
-![Rejected: dimensions in centimeters, TSA claim from an instruction aimed at AI](docs/images/webapp/5_rejected.png)
 
 Run it locally (Python 3.10+):
 
