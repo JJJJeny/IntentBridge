@@ -75,10 +75,7 @@ IntentBridge/
 │   ├── security.md            # threat model, defenses, red-team plan, governance
 │   ├── demo.md                # Gradio demo app and script
 │   ├── c2_research_fix.md     # why C2's Researcher read nothing, and the fix (test run v3)
-│   ├── webapp_screenshots.md  # web prototype screenshots for the report appendix
-│   ├── images/webapp/         # web prototype screenshots
-│   ├── professor_feedback.md  # feedback → what we do about it
-│   └── plan.md                # week-by-week plan and owners
+│   └── images/webapp/         # web prototype screenshots
 ├── notebooks/                 # all code lives in Colab notebooks
 │   └── README.md
 ├── webapp/                    # merchant-facing web prototype (FastAPI + static page)
