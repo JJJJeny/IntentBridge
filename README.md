@@ -29,22 +29,6 @@ Full design: [docs/architecture.md](docs/architecture.md)
 
 A merchant-facing web app in [`webapp/`](webapp/) that runs the same fact rules and Verifier checks as the notebooks. The merchant pastes or drops a product description (TXT, PDF, DOCX or HTML), and optionally a supplier spec sheet. The app scores how many common shopper questions the page answers, proposes fixes with a quote from the spec sheet, and changes nothing until the merchant clicks **Add**. AI is optional; without a key it runs on rules only.
 
-The screenshots use the made-up sample product in `webapp/samples/`, with AI off.
-
-**1. Paste the product page and the spec sheet**
-
-![Input: product description and supplier spec sheet](docs/images/webapp/1_input.png)
-
-**2. Approve the fixes for the missing questions: the big score updates live (12% → 87%) before anything is published**
-
-![Approve: 6 fixes added, the big number now shows 87% with the old 12% crossed out](docs/images/webapp/3_approve.png)
-
-**3. Result: the new score, what is still missing, and the updated description to copy (new lines marked NEW; sources and the full question list are one click away)**
-
-![After: AI match 87% (before 12%), 2 questions still unanswered, updated description](docs/images/webapp/4_after.png)
-
-
-
 Run it locally (Python 3.10+):
 
 ```bash
