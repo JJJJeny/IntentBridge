@@ -54,15 +54,14 @@ IntentBridge/
 ├── docs/
 │   ├── architecture.md        # agents, tools, permissions, state, HITL
 │   ├── data.md                # dataset, license, attribute schema, three data layers, splits
-│   ├── parse_check_guide.md   # 30-question human check of the LLM question parses
 │   ├── evaluation.md          # conditions, metrics, ablations
 │   ├── security.md            # threat model, defenses, red-team plan, governance
-│   ├── demo.md                # Gradio demo app and script
-│   ├── c2_research_fix.md     # why C2's Researcher read nothing, and the fix (test run v3)
-│   └── images/webapp/         # web prototype screenshots
-├── notebooks/                 # all code lives in Colab notebooks
-│   └── README.md
+│   └── parse_check_guide.md   # 30-question human check of the LLM question parses
+├── notebooks/                 # all agent code lives in Colab notebooks (01–07)
+│   └── README.md              # what each notebook does and the run order
 ├── webapp/                    # merchant-facing web prototype (FastAPI + static page)
-├── data/                      # our derived files (raw Amazon data is gitignored)
-└── results/                   # run outputs, traces, scores
+├── data/                      # our derived files: splits, gaps, question IDs, truth fixes, red-team pages
+│                              # (raw Amazon data is gitignored)
+└── results/
+    └── test/                  # saved runs: 04 evaluation (v1–v3), 06 red team (v1–v3), 07 merchant budget (r2)
 ```
